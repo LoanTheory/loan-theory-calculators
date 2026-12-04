@@ -31,8 +31,9 @@ window.relayPixelEvent = function(eventName, params, eventId){
   /* The card is only as tall as the current step. It tells the page its height,
      and the page resizes the embed to match, so there is never a gap. */
   html,body{margin:0;background:transparent}
-  body{font-family:'LT Proxima','Proxima Nova',system-ui,sans-serif;color:var(--text);font-size:15px;line-height:1.4}
-  .card{display:flex;flex-direction:column;background:#fff;border-radius:15px;padding:20px 22px 16px;border:1px solid #E3EAF2;max-width:560px;margin:0 auto}
+  /* Site standard (4 Dec 2026): 16px body, 22px card corners, 28px card padding, standard shadow, site button */
+  body{font-family:'LT Proxima','Proxima Nova',system-ui,sans-serif;color:var(--text);font-size:16px;line-height:1.6;padding:8px 16px 36px}
+  .card{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:28px;box-shadow:0 8px 24px rgba(20,48,95,0.09);max-width:560px;margin:0 auto}
   h2{font-family:'LT Futura','Futura Condensed Extra Bold','Arial Narrow',sans-serif;font-weight:800;color:var(--navy);font-size:30px;line-height:1.1;margin:0}
   .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);min-height:36px}
   .back{background:none;border:none;color:var(--navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 0 0 12px;min-height:36px;min-width:44px;text-align:right;text-decoration:underline}
@@ -45,7 +46,7 @@ window.relayPixelEvent = function(eventName, params, eventId){
   fieldset{border:none;padding:0;margin:0;min-width:0}
   legend{font-weight:700;color:var(--navy);font-size:16px;margin-bottom:12px;padding:0}
   .opts{display:grid;gap:8px}
-  .opt{min-height:50px;text-align:left;padding:0 16px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font:inherit;color:var(--navy);font-weight:600;cursor:pointer;width:100%}
+  .opt{min-height:50px;text-align:left;padding:0 16px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font:inherit;line-height:1.3;color:var(--navy);font-weight:600;cursor:pointer;width:100%}
   .opt:hover{border-color:var(--navy)}
   .opt[aria-pressed="true"]{border:2px solid var(--navy);background:var(--panel)}
   .opt:focus-visible,.btn:focus-visible,input:focus-visible,.back:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -56,7 +57,7 @@ window.relayPixelEvent = function(eventName, params, eventId){
   input[aria-invalid="true"]{border-color:var(--err)}
   .err{color:var(--err);font-size:12px;line-height:1.3;margin-top:3px}
   .err:empty{display:none}
-  .btn{width:100%;min-height:52px;margin-top:4px;border:none;border-radius:15px;background:var(--orange);color:var(--navy);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  .btn{width:100%;min-height:44px;margin-top:4px;border:none;border-radius:22px;background:var(--orange);color:var(--navy);font:inherit;font-weight:400;font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer}
   .btn[disabled]{opacity:.6;cursor:wait}
   .foot{padding-top:12px;border-top:1px solid #EEF2F7;margin-top:16px}
   .reassure{font-size:13px;text-align:center;margin:0;color:var(--text)}
@@ -66,8 +67,12 @@ window.relayPixelEvent = function(eventName, params, eventId){
   .done{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0}
   .done.on{display:flex}
   .done p{margin:8px 0 0}
+  @media (max-width:480px){
+    body{padding:4px 8px 32px}
+    .card{padding:22px 20px}
+  }
   @media (max-width:360px){
-    .card{padding:16px 16px 12px}
+    .card{padding:18px 16px}
     h2{font-size:26px}
     legend{font-size:15px;margin-bottom:10px}
     .opt{min-height:46px;padding:0 14px}
@@ -201,7 +206,8 @@ window.relayPixelEvent = function(eventName, params, eventId){
   var card = document.querySelector('.card');
   var lastHeight = 0;
   function reportHeight(){
-    var height = Math.ceil(card.getBoundingClientRect().height) + 2;
+    var bs = getComputedStyle(document.body);
+    var height = Math.ceil(card.getBoundingClientRect().height + parseFloat(bs.paddingTop) + parseFloat(bs.paddingBottom)) + 2;
     if (height === lastHeight) return;
     lastHeight = height;
     window.parent.postMessage({ ltType: 'ltFormHeight', height: height }, PARENT_ORIGIN);
