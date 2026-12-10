@@ -44,7 +44,7 @@ window.relayPixelEvent('PSToolPageView', { content_name: 'PS Tool' }, makeEventI
   --lt-white:#FFFFFF;
   --lt-muted:#5A6575;
   --lt-field-border:#CBD6E2;
-  --lt-form-border:#56729A;       /* website form: field border and typed text */
+  --lt-form-border:rgba(20,48,95,0.6);   /* website form border: navy #14305F at 60% */
   --lt-font-form:'Proxima Nova','proxima-nova',Arial,sans-serif;   /* Wix form: Paragraph 2 */
   --lt-field-h:42px;
   --lt-radius-pill:21px;
@@ -233,10 +233,11 @@ body{
   cursor:pointer;
   box-shadow:none;
 }
-.btn-add{                      /* secondary */
+.btn-add{                      /* add another: orange text, dashed navy 60% border */
   margin-top:12px;
   background:var(--lt-white);
-  border:1px solid var(--lt-navy);
+  border:1px dashed var(--lt-form-border);
+  color:var(--lt-orange);
 }
 .btn-print{                    /* primary, the card's one action */
   margin-top:20px;
