@@ -213,6 +213,33 @@ body{
 .ledger-label{font:600 var(--lt-body)/1.4 var(--lt-font-body);color:var(--lt-navy);}
 .ledger-value{font:700 var(--lt-body)/1.4 var(--lt-font-body);color:var(--lt-navy);white-space:nowrap;}
 
+.graphic-panel{
+  background:var(--lt-blue);
+  border-radius:var(--lt-radius-field);
+  padding:16px 20px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.eg-head{display:flex;justify-content:space-between;align-items:baseline;font:400 13px/1.3 var(--lt-font-body);color:var(--lt-navy);}
+.eg-head strong{font-weight:700;}
+.eg-marks{position:relative;height:16px;margin-top:6px;}
+.eg-mark{position:absolute;bottom:0;transform:translateX(-50%);font:400 11px/1 var(--lt-font-body);color:var(--lt-muted);}
+.eg-mark::after{content:'';display:block;width:1px;height:4px;background:var(--lt-muted);margin:2px auto 0;}
+.eg-bar{display:flex;height:28px;border-radius:14px;overflow:hidden;background:var(--lt-white);}
+.eg-seg{height:100%;transition:width .2s ease;}
+.eg-loan{background:var(--lt-navy);}
+.eg-u80{background:var(--lt-orange);}
+.eg-u90{background:rgba(255,140,3,0.45);}
+.eg-rest{background:var(--lt-white);}
+.eg-bracket-row{position:relative;height:8px;margin-top:4px;}
+.eg-bracket{position:absolute;top:0;right:0;height:8px;border:1.5px solid var(--lt-navy);border-top:none;border-radius:0 0 4px 4px;}
+.eg-equity-label{text-align:right;font:400 13px/1.3 var(--lt-font-body);color:var(--lt-navy);margin-top:4px;}
+.eg-equity-label strong{font-weight:700;}
+.eg-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;margin-top:12px;}
+.eg-item{display:flex;align-items:flex-start;gap:8px;font:400 13px/1.3 var(--lt-font-body);color:var(--lt-navy);}
+.eg-item strong{display:block;font-weight:700;}
+.eg-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0;margin-top:2px;}
+.eg-swatch.eg-rest{border:1px solid var(--lt-field-border);}
+
 .savings-box{
   background:var(--lt-navy);
   border-radius:12px;
@@ -264,7 +291,8 @@ body{
   :root{--lt-pad-card:32px;--lt-pad-x:24px;--lt-pad-bottom:40px;--lt-section-gap:24px;}
   body{padding:8px;}
   .field-grid.two{grid-template-columns:1fr;}
-  .ledger{padding:14px 16px;}
+  .ledger,.graphic-panel{padding:14px 16px;}
+  .eg-legend{grid-template-columns:1fr 1fr;}
   .savings-box{padding:14px 16px 12px;}
 }
 </style>
@@ -299,6 +327,33 @@ body{
             </label>
             <div class="input-wrap"><span class="affix">$</span><input type="text" id="balance" inputmode="decimal" value="450,000"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-heading">Your equity at a glance</h2>
+        <div class="graphic-panel">
+          <div class="equity-graphic" id="equityGraphic" aria-hidden="true">
+          <div class="eg-head"><span>Property value</span><strong id="egValue">$0</strong></div>
+          <div class="eg-marks">
+            <span class="eg-mark" style="left:80%;">80%</span>
+            <span class="eg-mark" style="left:90%;">90%</span>
+          </div>
+          <div class="eg-bar">
+            <div class="eg-seg eg-loan" id="segLoan"></div>
+            <div class="eg-seg eg-u80" id="segU80"></div>
+            <div class="eg-seg eg-u90" id="segU90"></div>
+            <div class="eg-seg eg-rest" id="segRest"></div>
+          </div>
+          <div class="eg-bracket-row" id="egBracketRow"><div class="eg-bracket" id="egBracket"></div></div>
+          <div class="eg-equity-label" id="egEquityLabel">Total equity <strong id="egEquity">$0</strong></div>
+          <div class="eg-legend">
+            <div class="eg-item"><span class="eg-swatch eg-loan"></span><span>Loan<strong id="lgLoan">$0</strong></span></div>
+            <div class="eg-item"><span class="eg-swatch eg-u80"></span><span>Usable to 80%<strong id="lgU80">$0</strong></span></div>
+            <div class="eg-item"><span class="eg-swatch eg-u90"></span><span>Extra usable to 90%<strong id="lgU90">$0</strong></span></div>
+            <div class="eg-item"><span class="eg-swatch eg-rest"></span><span>Remaining equity<strong id="lgRest">$0</strong></span></div>
+          </div>
+        </div>
         </div>
       </div>
 
@@ -412,6 +467,29 @@ function calculate(){
   document.getElementById('outEquity').textContent = money(equity);
   document.getElementById('outUsable80').textContent = money(usable80);
   document.getElementById('outUsable90').textContent = money(usable90);
+
+  /* Equity graphic: segments of the property value */
+  var g = document.getElementById('equityGraphic');
+  g.closest('.section').style.display = value > 0 ? 'block' : 'none';
+  if(value > 0){
+    var loanPart = Math.min(balance, value);
+    var u80Part = usable80;
+    var u90Part = Math.max(0, value * 0.9 - Math.max(balance, value * 0.8));
+    var restPart = Math.max(0, value - Math.max(balance, value * 0.9));
+    var pct = function(n){ return (n / value * 100) + '%'; };
+    document.getElementById('segLoan').style.width = pct(loanPart);
+    document.getElementById('segU80').style.width = pct(u80Part);
+    document.getElementById('segU90').style.width = pct(u90Part);
+    document.getElementById('segRest').style.width = pct(restPart);
+    document.getElementById('egBracket').style.width = pct(Math.max(0, equity));
+    document.getElementById('egBracketRow').style.visibility = equity > 0 ? 'visible' : 'hidden';
+    document.getElementById('egValue').textContent = money(value);
+    document.getElementById('egEquity').textContent = money(equity);
+    document.getElementById('lgLoan').textContent = money(balance);
+    document.getElementById('lgU80').textContent = money(u80Part);
+    document.getElementById('lgU90').textContent = money(u90Part);
+    document.getElementById('lgRest').textContent = money(restPart);
+  }
 
   var negative = value > 0 && equity < 0;
   var over = value > 0 && !negative && lvr > 80;
