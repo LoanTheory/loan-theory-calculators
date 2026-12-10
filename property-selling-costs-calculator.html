@@ -73,7 +73,9 @@ window.relayPixelEvent('PSToolPageView', { content_name: 'PS Tool' }, makeEventI
   --lt-shadow:0 8px 24px rgba(20,48,95,0.09);
 
   /* Spacing */
-  --lt-pad-card:28px;
+  --lt-pad-card:52px;     /* top */
+  --lt-pad-x:44px;        /* left and right */
+  --lt-pad-bottom:52px;
   --lt-btn-height:44px;
   --lt-btn-pad:8px 28px;
   --lt-field-gap:16px;
@@ -99,7 +101,7 @@ body{
   border:none;
   border-radius:var(--lt-radius-card);
   box-shadow:var(--lt-shadow);
-  padding:var(--lt-pad-card);
+  padding:var(--lt-pad-card) var(--lt-pad-x) var(--lt-pad-bottom);
 }
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;}
@@ -307,7 +309,7 @@ body{
 
 /* ---------- Mobile (750px and under) ---------- */
 @media (max-width:750px){
-  :root{--lt-pad-card:20px;--lt-section-gap:24px;}
+  :root{--lt-pad-card:32px;--lt-pad-x:24px;--lt-pad-bottom:40px;--lt-section-gap:24px;}
   body{padding:8px 8px 24px;}
   .field-grid.two,
   .row-card .field-grid.two{grid-template-columns:1fr;}
