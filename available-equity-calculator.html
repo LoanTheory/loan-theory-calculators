@@ -476,7 +476,7 @@ body{
 
 /* ---------- Tablet and below (1000px): keep these blocks last ---------- */
 @media (max-width:1000px){
-  :root{--lt-h3:20px;}
+  :root{--lt-h3:20px;--lt-number:35px;}
   .layout{grid-template-columns:1fr;gap:var(--lt-section-gap);}
   .results-col{position:static;}
 }
@@ -550,8 +550,6 @@ body{
         <div class="ledger-row"><span class="ledger-label">Total repayments (monthly)<span class="info" tabindex="0">i<span class="tip">All loan repayments converted to a monthly figure. Weekly is multiplied by 52 and fortnightly by 26, then divided by 12.</span></span></span><span class="ledger-value" id="tRepay">$0</span></div>
         <div class="ledger-row"><span class="ledger-label">Total rental income (monthly)<span class="info" tabindex="0">i<span class="tip">Rent from your investment properties converted to a monthly figure. Weekly is multiplied by 52 and fortnightly by 26, then divided by 12.</span></span></span><span class="ledger-value" id="tRent">$0</span></div>
 
-        <div id="breakdown"></div>
-
         <div class="savings-box">
           <div class="sb-item">
             <span class="savings-label">Total available equity up to 80%<span class="info on-dark" tabindex="0">i<span class="tip">For each standalone property or property pool, 80% of its value less the loans secured against it, added up across the portfolio. Anything already above 80% counts as $0.</span></span></span>
@@ -580,6 +578,7 @@ body{
     </div>
 
   </div>
+
 </div>
 
 <script>
@@ -1036,7 +1035,7 @@ function drawLinks(){
     if(!a || !b) return;
     var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
     /* different rows of the tree: run the arrow down the right-hand gutter */
-    if(rb.bottom < ra.top || rb.top > ra.bottom){
+    if((rb.bottom < ra.top || rb.top > ra.bottom) && ra.left < rb.right && rb.left < ra.right){
       var gx = wr.right - wr.left - 6;
       var sy = ra.top + ra.height / 2 - wr.top;
       var ty = rb.top + Math.min(24, rb.height / 2) - wr.top;
@@ -1134,17 +1133,6 @@ function refresh(){
   $('tDebt').textContent = money(t.debt);
   $('tAvailable').textContent = money(t.available);
   $('tRequired').textContent = money(t.required);
-  var us = units(), b = '';
-  if(us.length > 1){
-    b += '<div class="ledger-gap"></div>';
-    us.forEach(function(u){
-      var label = u.pool ? poolName(u.pool) : propName(u.props[0]);
-      b += '<div class="ledger-row"><span class="ledger-label"><span>' + esc(label) +
-           '<span class="ledger-sub">Equity up to 80%</span></span></span>' +
-           '<span class="ledger-value">' + money(unitCalc(u).available) + '</span></div>';
-    });
-  }
-  $('breakdown').innerHTML = b;
   $('tOO').textContent = money(t.oo);
   $('tInv').textContent = money(t.inv);
   $('tRepay').textContent = money(t.repay);
