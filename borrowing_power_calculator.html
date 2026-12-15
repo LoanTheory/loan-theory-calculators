@@ -3,15 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <title>Potential Borrowing Capacity Calculator</title>
+<script>
+function makeEventId(){
+  return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+}
+window.relayPixelEvent = function(eventName, params, eventId){
+  window.parent.postMessage(
+    { type: 'lt_pixel_event', event: eventName, params: params, eventId: eventId },
+    'https://www.loantheory.com.au'
+  );
+};
+window.relayPixelEvent('BPToolPageView', { content_name: 'BP Tool' }, makeEventId());
+</script>
 <style>
   :root{
     --orange:#FF8C03;
     --navy:#14305F;
-    --ledger-bg:#F3F8FC;
-    --body-text:#414141;
-    --muted:#7C8CA6;
-    --border:#D5DCE6;
+    --blue:#DEEBFB;
+    --text:#414141;
     --white:#FFFFFF;
+    --muted:#5A6575;
+    --field-border:#CBD6E2;
+    --form-border:rgba(20,48,95,0.6);
+
+    --font-heading:'Futura Condensed Extra Bold','Futura',sans-serif;
+    --font-body:'Proxima Nova','proxima-nova',Arial,sans-serif;
+
+    --h3:24px;
+    --number:42px;
+
+    --radius-card:22px;
+    --radius-field:15px;
+    --shadow:0 8px 24px rgba(20,48,95,0.09);
+
+    --pad-card-top:52px;
+    --pad-card-x:44px;
+    --pad-card-bottom:52px;
+    --field-gap:16px;
+    --label-gap:8px;
+    --section-gap:28px;
   }
 
   @font-face{
@@ -30,128 +60,176 @@
 
   *{ box-sizing:border-box; }
 
-  .lt-calc{
-    font-family: 'Proxima Nova',Arial,sans-serif;
-    font-size:14px;
-    letter-spacing:0;
-    line-height:1.4;
-    color: var(--body-text);
-    max-width: 1180px;
+  body{
+    margin:0;
+    padding:12px;
+    background:transparent;
+  }
+
+  .lt-card{
+    max-width:1200px;
     margin:0 auto;
-    background:#fff;
-    padding: 14px 28px 28px 28px;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 2px 24px rgba(20,48,95,0.08);
+    background:var(--white);
+    border-radius:var(--radius-card);
+    box-shadow:var(--shadow);
+    padding: var(--pad-card-top) var(--pad-card-x) var(--pad-card-bottom) var(--pad-card-x);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
   }
 
-  .lt-title{
-    font-family:'Futura Condensed Extra Bold','Arial Narrow',Arial,sans-serif;
-    font-weight:800;
-    font-size:30px;
-    letter-spacing:0;
-    line-height:1.4;
-    color: var(--orange);
-    text-transform:none;
-    margin: 0 0 6px 0;
+  .lt-layout{
+    display:flex;
+    align-items:flex-start;
+    gap:40px;
   }
 
-  .lt-subheading{
-    font-family:'Proxima Nova',Arial,sans-serif;
-    font-size:14px;
-    color: var(--body-text);
-    line-height:1.4;
-    margin: 0 0 6px 0;
+  .lt-input-col{
+    flex:1 1 auto;
+    min-width:0;
+  }
+
+  .lt-results-col{
+    flex:0 0 400px;
+    width:400px;
+    position:sticky;
+    top:16px;
+  }
+
+  @media (max-width:1000px){
+    :root{ --h3:20px; --number:35px; }
+    .lt-layout{ flex-direction:column; align-items:stretch; }
+    .lt-input-col{ width:100%; }
+    .lt-results-col{
+      flex:1 1 auto;
+      width:100%;
+      position:static;
+    }
+  }
+
+  @media (max-width:750px){
+    :root{ --pad-card-top:32px; --pad-card-x:24px; --pad-card-bottom:40px; --section-gap:24px; }
   }
 
   .lt-section-heading{
-    font-family:'Futura Condensed Extra Bold','Arial Narrow',Arial,sans-serif;
+    font-family:var(--font-heading);
     font-weight:800;
-    font-size:18px;
-    letter-spacing:-0.02em;
-    color: var(--navy);
-    text-transform:uppercase;
-    margin: 18px 0 10px 0;
+    font-size:var(--h3);
+    line-height:1.25;
+    color:var(--orange);
+    text-transform:none;
+    margin: var(--section-gap) 0 14px 0;
   }
 
   .lt-section-heading.lt-heading-first{
-    margin-top:4px;
+    margin-top:0;
   }
 
-  .lt-fields-grid{
+  .lt-field-grid{
     display:grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 32px;
-    margin-top: 12px;
+    gap: 0 var(--field-gap);
+  }
+
+  @media (max-width:750px){
+    .lt-field-grid{ grid-template-columns: 1fr; }
+    .lt-amount-freq{ grid-template-columns: 1fr; }
   }
 
   .lt-field{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:8px;
+    margin-bottom: var(--field-gap);
   }
 
   .lt-field label{
-    color: var(--navy);
-    font-weight:600;
-    font-size:12px;
-    margin-bottom:4px;
-    flex: 0 0 44%;
+    display:block;
+    font-family:var(--font-body);
+    font-size:14px;
+    font-weight:400;
+    color:var(--navy);
+    margin-bottom: var(--label-gap);
   }
 
-  .lt-field .lt-input-wrap{
-    flex: 1 1 56%;
-    display:flex;
-    gap:6px;
+  .lt-amount-freq{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--field-gap);
   }
+
+  .lt-input-wrap{
+    position:relative;
+  }
+
+  .lt-input-wrap .lt-affix{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    color: var(--form-border);
+    font-family:var(--font-body);
+    font-size:16px;
+    pointer-events:none;
+  }
+
+  .lt-input-wrap .lt-affix-left{ left:16px; }
+  .lt-input-wrap .lt-affix-right{ right:16px; }
 
   input[type="text"].lt-input, input[type="number"].lt-input{
     width:100%;
-    border:1px solid #D5DCE6;
-    border-radius:15px;
-    padding:9px 12px;
-    background:#fff;
-    font-family:'Proxima Nova',Arial,sans-serif;
-    font-size:14px;
-    color: var(--body-text);
+    height:42px;
+    border:1px solid var(--form-border);
+    border-radius:21px;
+    padding:0 16px;
+    background:var(--white);
+    font-family:var(--font-body);
+    font-size:16px;
+    color:var(--text);
+  }
+
+  .lt-input-wrap.has-left input.lt-input{ padding-left:32px; }
+  .lt-input-wrap.has-right input.lt-input{ padding-right:36px; }
+
+  select.lt-select{
+    width:100%;
+    height:42px;
+    border:1px solid var(--form-border);
+    border-radius:21px;
+    padding:0 28px 0 16px;
+    background:var(--white);
+    font-family:var(--font-body);
+    font-size:16px;
+    color:var(--text);
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8'><path d='M1 1l6 6 6-6' fill='none' stroke='%2314305F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 18px center;
   }
 
   input[type="text"].lt-input:focus, input[type="number"].lt-input:focus,
   select.lt-select:focus{
-    outline:none;
-    border-color: var(--orange);
-    box-shadow:none;
-  }
-
-  select.lt-select{
-    border:1px solid #D5DCE6;
-    border-radius:15px;
-    padding:9px 10px;
-    background:#fff;
-    font-family:'Proxima Nova',Arial,sans-serif;
-    font-size:13px;
-    color: var(--body-text);
-    min-width: 92px;
+    outline:3px solid var(--orange);
+    outline-offset:2px;
   }
 
   .lt-toggle-group{
     display:flex;
     gap:6px;
-    flex: 1 1 56%;
   }
 
   .lt-toggle-btn{
     flex:1;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     text-align:center;
-    padding:8px 6px;
-    border-radius:15px;
-    border:1px solid #D5DCE6;
-    background:#fff;
-    color: var(--navy);
+    border-radius:21px;
+    border:1px solid var(--form-border);
+    background:var(--white);
+    color:var(--navy);
     cursor:pointer;
-    font-size:13px;
+    font-family:var(--font-body);
+    font-size:16px;
   }
 
   .lt-toggle-btn.active{
@@ -160,320 +238,284 @@
     color:#fff;
   }
 
-  .lt-panel{
-    background: var(--ledger-bg);
-    border-radius: 15px;
-    padding: 16px 18px;
+  .lt-ledger{
+    background: var(--blue);
+    border-radius: var(--radius-field);
+    padding: 16px 20px;
   }
 
   .lt-result-row{
     display:flex;
     justify-content:space-between;
     align-items:baseline;
-    padding: 7px 0;
+    padding: 6px 0;
   }
 
-  .lt-result-label{ color: var(--navy); font-size:12px; }
+  .lt-result-label{
+    color: var(--navy);
+    font-size:16px;
+    font-weight:600;
+  }
 
   .lt-result-value{
-    font-family:var(--body-font);
     color: var(--navy);
     font-weight:700;
-    font-size:17px;
-  }
-
-  .lt-hero-result{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding: 4px 0 10px 0;
-  }
-
-  .lt-hero-label{
-    font-family:'Futura Condensed Extra Bold','Arial Narrow',Arial,sans-serif;
-    font-weight:800;
-    color:var(--navy);
     font-size:16px;
-    text-transform:uppercase;
-    letter-spacing:-0.01em;
   }
 
-  .lt-hero-value{
-    font-family:'Futura Condensed Extra Bold','Arial Narrow',Arial,sans-serif;
-    font-weight:800;
-    color: var(--navy);
-    font-size:26px;
-    letter-spacing:-0.01em;
+  .lt-savings-box{
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 16px 20px 14px;
+    margin-top:16px;
   }
 
-  .lt-buttons-row{
-    margin-top: 26px;
-  }
-
-  .lt-btn{
-    border-radius:15px;
-    padding:10px 20px;
+  .lt-savings-label{
+    font-family:var(--font-body);
+    font-weight:400;
     font-size:14px;
-    cursor:pointer;
-    border:1px solid var(--navy);
-    background:#fff;
-    color: var(--navy);
-  }
-
-  .lt-btn-full{
-    display:block;
-    width:100%;
-    padding:14px 20px;
-    font-size:15px;
-    font-family:'Proxima Nova',Arial,sans-serif;
-  }
-
-  .lt-btn-primary{
-    background: var(--orange);
-    border-color: var(--orange);
     color:#fff;
-    border:none;
-    font-weight:700;
+    margin-bottom:4px;
   }
 
-  .lt-btn-primary:hover{
-    opacity:0.92;
-  }
-
-  .lt-disclaimer{
-    font-size:11px;
-    color:#7C8CA6;
-    margin-top:18px;
-    line-height:1.4;
+  .lt-savings-value{
+    font-family:var(--font-heading);
+    font-weight:800;
+    color: var(--orange);
+    font-size:var(--number);
+    line-height:1.1;
   }
 
   .lt-panel-note{
     font-size:11px;
     color:var(--muted);
-    margin-top:8px;
-    line-height:1.4;
+    margin-top:12px;
+    line-height:1.55;
+  }
+
+  .lt-buttons-row{
+    margin-top: 20px;
+  }
+
+  .lt-btn-print{
+    display:block;
+    width:100%;
+    text-align:center;
+    background: var(--orange);
+    color: var(--navy);
+    border:none;
+    border-radius:22px;
+    height:44px;
+    padding:0 28px;
+    font-family:var(--font-body);
+    font-weight:400;
+    font-size:16px;
+    cursor:pointer;
+  }
+
+  .lt-btn-print:hover{ opacity:0.92; }
+
+  .lt-btn-print:focus{
+    outline:3px solid var(--orange);
+    outline-offset:2px;
+  }
+
+  .lt-disclaimer{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:16px;
+    line-height:1.55;
   }
 
   @media print{
     .lt-buttons-row{ display:none; }
-  }
-
-  @media (max-width:600px){
-    .lt-fields-grid{ grid-template-columns: 1fr; }
-
-    .lt-hero-result{
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      padding-bottom: 12px;
-    }
-
-    .lt-hero-value{
-      font-size: 30px;
-      line-height: 1.1;
-    }
-
-    .lt-hero-label{
-      font-size: 16px;
-    }
-
-    .lt-field{
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
-      margin-bottom: 20px;
-    }
-
-    .lt-field label{
-      flex: none;
-      width:100%;
-      margin-bottom: 0;
-    }
-
-    .lt-field .lt-input-wrap,
-    .lt-field .lt-toggle-group{
-      flex: none;
-      width:100%;
-    }
-
-    .lt-field .lt-input-wrap input.lt-input{
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    select.lt-select{
-      min-width: 0;
-      flex: 0 0 auto;
-    }
+    .lt-results-col{ position:static; }
+    .lt-card{ box-shadow:none; padding:0; }
+    .lt-layout{ flex-direction:column; }
   }
 </style>
-<script>
-function makeEventId(){
-  return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-}
-window.relayPixelEvent = function(eventName, params, eventId){
-  window.parent.postMessage({ type: 'lt_pixel_event', event: eventName, params: params, eventId: eventId }, 'https://www.loantheory.com.au');
-};
-window.relayPixelEvent('BPToolPageView', { content_name: 'BP Tool 01' }, makeEventId());
-</script>
 </head>
 <body>
 
-<div class="lt-calc" id="ltCalc">
+<div class="lt-card">
 
-  <div class="lt-title">Potential Borrowing Capacity Calculator</div>
-  <div class="lt-subheading">Estimate how much you may be able to borrow based on your income, expenses and loan details.</div>
+  <div class="lt-layout">
 
-  <div class="lt-section-heading lt-heading-first">Enter your income details</div>
-  <div class="lt-fields-grid">
+    <div class="lt-input-col">
 
-    <div class="lt-field">
-      <label>Applicants</label>
-      <div class="lt-toggle-group" id="jointToggle">
-        <div class="lt-toggle-btn" data-val="1">1</div>
-        <div class="lt-toggle-btn active" data-val="2">2</div>
+      <div class="lt-section-heading lt-heading-first">Enter your income details</div>
+
+      <div class="lt-field">
+        <label>Applicants</label>
+        <div class="lt-toggle-group" id="jointToggle">
+          <div class="lt-toggle-btn" data-val="1">1</div>
+          <div class="lt-toggle-btn active" data-val="2">2</div>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Dependents</label>
-      <div class="lt-toggle-group" id="dependentsToggle">
-        <div class="lt-toggle-btn active" data-val="0">0</div>
-        <div class="lt-toggle-btn" data-val="1">1</div>
-        <div class="lt-toggle-btn" data-val="2">2</div>
-        <div class="lt-toggle-btn" data-val="3">3+</div>
+      <div class="lt-field">
+        <label>Dependents</label>
+        <div class="lt-toggle-group" id="dependentsToggle">
+          <div class="lt-toggle-btn active" data-val="0">0</div>
+          <div class="lt-toggle-btn" data-val="1">1</div>
+          <div class="lt-toggle-btn" data-val="2">2</div>
+          <div class="lt-toggle-btn" data-val="3">3+</div>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Applicant 1 - Net salary ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="netSalary" value="10,000">
-        <select class="lt-select" id="netSalaryFreq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field">
+        <label>Applicant 1 - After tax individual income</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="netSalary" value="10,000">
+          </div>
+          <select class="lt-select" id="netSalaryFreq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field" id="netSalary2Row">
-      <label>Applicant 2 - Net salary ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="netSalary2" value="10,000">
-        <select class="lt-select" id="netSalary2Freq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field" id="netSalary2Row">
+        <label>Applicant 2 - After tax individual income</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="netSalary2" value="10,000">
+          </div>
+          <select class="lt-select" id="netSalary2Freq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Other net income ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="otherIncome" value="0">
-        <select class="lt-select" id="otherIncomeFreq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field">
+        <label>Other net income (rental income, Centrelink income etc)</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="otherIncome" value="0">
+          </div>
+          <select class="lt-select" id="otherIncomeFreq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-  </div>
+      <div class="lt-section-heading">Enter your expense details</div>
 
-  <div class="lt-section-heading">Enter your expense details</div>
-  <div class="lt-fields-grid">
-
-    <div class="lt-field">
-      <label>Living expenses ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="livingExpenses" value="3,000">
-        <select class="lt-select" id="livingExpensesFreq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field">
+        <label>Living expenses</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="livingExpenses" value="3,000">
+          </div>
+          <select class="lt-select" id="livingExpensesFreq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Car loan payment ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="carLoan" value="0">
-        <select class="lt-select" id="carLoanFreq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field">
+        <label>Car loan payment</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="carLoan" value="0">
+          </div>
+          <select class="lt-select" id="carLoanFreq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Other payments ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="otherPayments" value="0">
-        <select class="lt-select" id="otherPaymentsFreq">
-          <option value="52">Weekly</option>
-          <option value="26">Fortnightly</option>
-          <option value="12" selected>Monthly</option>
-          <option value="1">Annually</option>
-        </select>
+      <div class="lt-field">
+        <label>Other payments</label>
+        <div class="lt-amount-freq">
+          <div class="lt-input-wrap has-left">
+            <span class="lt-affix lt-affix-left">$</span>
+            <input type="text" class="lt-input money" id="otherPayments" value="0">
+          </div>
+          <select class="lt-select" id="otherPaymentsFreq">
+            <option value="52">Weekly</option>
+            <option value="26">Fortnightly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="lt-field">
-      <label>Total credit card limits ($)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input money" id="ccLimits" value="0">
+      <div class="lt-field">
+        <label>Total credit card limits</label>
+        <div class="lt-input-wrap has-left">
+          <span class="lt-affix lt-affix-left">$</span>
+          <input type="text" class="lt-input money" id="ccLimits" value="0">
+        </div>
       </div>
-    </div>
 
-  </div>
+      <div class="lt-section-heading">Expected loan details</div>
 
-  <div class="lt-section-heading">Expected loan details</div>
-  <div class="lt-fields-grid">
+      <div class="lt-field-grid">
+        <div class="lt-field">
+          <label>Interest rate (p.a.)</label>
+          <div class="lt-input-wrap has-right">
+            <input type="text" class="lt-input" id="interestRate" value="6.59">
+            <span class="lt-affix lt-affix-right">%</span>
+          </div>
+        </div>
 
-    <div class="lt-field">
-      <label>Interest rate (p.a.) (%)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input" id="interestRate" value="6.14">
+        <div class="lt-field">
+          <label>Loan term (years)</label>
+          <div class="lt-input-wrap">
+            <input type="text" class="lt-input" id="loanTerm" value="30">
+          </div>
+        </div>
       </div>
+
     </div>
 
-    <div class="lt-field">
-      <label>Loan term (years)</label>
-      <div class="lt-input-wrap">
-        <input type="text" class="lt-input" id="loanTerm" value="30">
+    <div class="lt-results-col">
+
+      <div class="lt-ledger">
+        <div class="lt-result-row">
+          <div class="lt-result-label">Monthly repayment</div>
+          <div class="lt-result-value" id="resMonthly">$0</div>
+        </div>
+        <div class="lt-result-row">
+          <div class="lt-result-label">Weekly repayment</div>
+          <div class="lt-result-value" id="resWeekly">$0</div>
+        </div>
       </div>
+
+      <div class="lt-savings-box">
+        <div class="lt-savings-label">Estimated loan size</div>
+        <div class="lt-savings-value" id="resBorrowingPower">$0</div>
+      </div>
+
+      <div class="lt-panel-note" id="repaymentNote"></div>
+
     </div>
 
-  </div>
-
-  <div class="lt-panel" style="margin-top:18px;">
-    <div class="lt-hero-result">
-      <div class="lt-hero-label">Estimated loan size</div>
-      <div class="lt-hero-value" id="resBorrowingPower">$0</div>
-    </div>
-    <div class="lt-result-row">
-      <div class="lt-result-label">Monthly repayment</div>
-      <div class="lt-result-value" id="resMonthly">$0</div>
-    </div>
-    <div class="lt-result-row">
-      <div class="lt-result-label">Weekly repayment</div>
-      <div class="lt-result-value" id="resWeekly">$0</div>
-    </div>
-    <div class="lt-panel-note" id="repaymentNote"></div>
   </div>
 
   <div class="lt-buttons-row">
-    <button class="lt-btn-primary lt-btn lt-btn-full" id="btnPrint">Print / Save as PDF</button>
+    <button class="lt-btn-print" id="btnPrint" onclick="trackPrint();window.print();">Print / Save as PDF</button>
   </div>
 
   <div class="lt-disclaimer">
@@ -485,20 +527,21 @@ window.relayPixelEvent('BPToolPageView', { content_name: 'BP Tool 01' }, makeEve
 <script>
 (function(){
 
-  // ---------- meta pixel engagement/print tracking ----------
-  var CALC_NAME = 'BP Tool 01';
+  // ---------- meta pixel engagement/print tracking (relay to parent Wix page) ----------
+  var CALC_NAME = 'BP Tool';
   var hasEngaged = false;
   function trackEngagement(){
     if(hasEngaged) return;
     hasEngaged = true;
-    window.relayPixelEvent('BPTool01Engaged', { content_name: CALC_NAME }, makeEventId());
+    window.relayPixelEvent('BPToolEngaged', { content_name: CALC_NAME }, makeEventId());
   }
-  var hasCompletedRegistration = false;
+  var hasPrinted = false;
   window.trackPrint = function(){
-    if(hasCompletedRegistration) return;
-    hasCompletedRegistration = true;
+    if(hasPrinted) return;
+    hasPrinted = true;
     window.relayPixelEvent('BPToolPrint', { content_name: CALC_NAME }, makeEventId());
   };
+
   // ---------- helpers ----------
   function parseMoney(str){
     var n = parseFloat(String(str).replace(/,/g,''));
@@ -539,7 +582,7 @@ window.relayPixelEvent('BPToolPageView', { content_name: 'BP Tool 01' }, makeEve
         group.querySelectorAll('.lt-toggle-btn').forEach(function(b){ b.classList.remove('active'); });
         btn.classList.add('active');
         if(id === 'jointToggle'){
-          document.getElementById('netSalary2Row').style.display = (btn.dataset.val === '2') ? 'flex' : 'none';
+          document.getElementById('netSalary2Row').style.display = (btn.dataset.val === '2') ? 'block' : 'none';
         }
         trackEngagement();
         calculate();
@@ -621,8 +664,6 @@ window.relayPixelEvent('BPToolPageView', { content_name: 'BP Tool 01' }, makeEve
       '% and a loan term of ' + (isNaN(termYears) ? '0' : termYears) +
       ' years, making principal and interest repayments.';
   }
-
-  document.getElementById('btnPrint').addEventListener('click', function(){ trackPrint(); window.print(); });
 
   calculate();
 })();
