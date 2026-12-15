@@ -19,12 +19,56 @@
 }
 
 :root{
-  --orange:#FF8C03;
-  --navy:#14305F;
-  --ledger-bg:#F3F8FC;
-  --body-text:#414141;
-  --white:#FFFFFF;
-  --border:#D5DCE6;
+  /* Colours */
+  --lt-navy:#14305F;
+  --lt-orange:#FF8C03;
+  --lt-blue:#DEEBFB;
+  --lt-text:#414141;
+  --lt-white:#FFFFFF;
+  --lt-muted:#5A6575;
+  --lt-field-border:#CBD6E2;
+  --lt-form-border:rgba(20,48,95,0.6);
+  --lt-field-h:42px;
+  --lt-radius-pill:21px;
+
+  /* Banner tones */
+  --lt-positive-bg:#E6F4EA; --lt-positive-text:#1E7B34;
+  --lt-negative-bg:#FDEAEA; --lt-negative-text:#B42318;
+  --lt-neutral-bg:#FFF3DF;  --lt-neutral-text:#8A5A00;
+
+  /* Fonts */
+  --lt-font-heading:'Futura Condensed Extra Bold','Futura',sans-serif;
+  --lt-font-body:'Proxima Nova','proxima-nova',Arial,sans-serif;
+
+  /* Type scale, desktop */
+  --lt-h3:24px;
+  --lt-body:16px;
+  --lt-number:42px;
+  --lt-lh-h3:1.25;
+  --lt-lh-body:1.6;
+
+  /* Shape */
+  --lt-radius-card:22px;
+  --lt-radius-field:15px;
+  --lt-radius-tag:8px;
+  --lt-shadow:0 8px 24px rgba(20,48,95,0.09);
+
+  /* Spacing */
+  --lt-pad-card:52px;
+  --lt-pad-x:44px;
+  --lt-pad-bottom:52px;
+  --lt-btn-height:44px;
+  --lt-btn-pad:8px 28px;
+  --lt-field-gap:16px;
+  --lt-label-gap:8px;
+  --lt-section-gap:28px;
+}
+
+@media (max-width:1000px){
+  :root{ --lt-h3:20px; --lt-number:35px; }
+}
+@media (max-width:750px){
+  :root{ --lt-pad-card:32px; --lt-pad-x:24px; --lt-pad-bottom:40px; --lt-section-gap:24px; }
 }
 
 *{box-sizing:border-box;}
@@ -33,206 +77,245 @@ html,body{
   margin:0;
   padding:0;
   background:transparent;
-  font-family:'Proxima Nova', Arial, sans-serif;
-  color:var(--body-text);
+  font-family:var(--lt-font-body);
+  color:var(--lt-text);
+}
+
+.lt-embed-pad{
+  padding:12px;
 }
 
 .lt-card{
-  max-width:1080px;
+  max-width:1200px;
   margin:0 auto;
-  background:#fff;
-  border-radius:18px;
-  padding:20px 34px 34px 34px;
-  box-shadow:0 2px 18px rgba(20,48,95,0.08);
+  background:var(--lt-white);
+  border:none;
+  border-radius:var(--lt-radius-card);
+  box-shadow:var(--lt-shadow);
+  padding:var(--lt-pad-card) var(--lt-pad-x) var(--lt-pad-bottom) var(--lt-pad-x);
 }
 
-.lt-header-row{
+/* Two-pane layout */
+.lt-layout{
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
+  gap:40px;
+  align-items:flex-start;
 }
-
-.lt-title{
-  font-family:'Futura Condensed Extra Bold', sans-serif;
-  font-weight:800;
-  font-size:30px;
-  letter-spacing:0;
-  line-height:1.4;
-  color:var(--orange);
-  margin:0;
-  text-transform:none;
+.lt-input-col{
+  flex:1 1 auto;
+  min-width:0;
 }
-
-.lt-print-btn{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 18px;
-  border-radius:15px;
-  border:1.5px solid var(--orange);
-  background:var(--orange);
-  color:#fff;
-  font-family:'Proxima Nova', Arial, sans-serif;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  white-space:nowrap;
+.lt-results-col{
+  width:400px;
+  flex:0 0 400px;
+  position:sticky;
+  top:16px;
 }
-.lt-print-btn:hover{ background:#e67e00; border-color:#e67e00; }
-
-.lt-subhead{
-  font-family:'Futura Condensed Extra Bold', sans-serif;
-  font-weight:800;
-  font-size:22px;
-  letter-spacing:0;
-  line-height:1.4;
-  color:var(--navy);
-  margin:0 0 12px 0;
+@media (max-width:1000px){
+  .lt-layout{ flex-direction:column; align-items:stretch; }
+  .lt-input-col{ width:100%; }
+  .lt-results-col{ width:100%; flex:1 1 auto; position:static; }
 }
 
 .lt-section{
-  margin-bottom:22px;
-  width:100%;
+  margin-bottom:var(--lt-section-gap);
 }
-.lt-section:last-child{margin-bottom:0;}
+.lt-section:last-child{ margin-bottom:0; }
 
-.lt-field-grid{
+.lt-section-heading{
+  font-family:var(--lt-font-heading);
+  font-weight:800;
+  font-size:var(--lt-h3);
+  line-height:var(--lt-lh-h3);
+  color:var(--lt-orange);
+  margin:0 0 14px 0;
+}
+
+/* Field grid: full width or exactly two paired */
+.lt-row{
   display:grid;
-  grid-template-columns:repeat(3, minmax(160px, 1fr));
-  gap:20px;
+  grid-template-columns:1fr 1fr;
+  gap:var(--lt-field-gap);
+  margin-bottom:var(--lt-field-gap);
 }
-
-@media (max-width:600px){
-  .lt-field-grid{grid-template-columns:1fr;}
-}
-
-.lt-field{
-  margin-bottom:14px;
-}
-
-.lt-field.lt-narrow{
-  max-width:320px;
+.lt-row:last-child{ margin-bottom:0; }
+.lt-row.lt-row--single{ grid-template-columns:1fr; }
+@media (max-width:750px){
+  .lt-row{ grid-template-columns:1fr; }
 }
 
 .lt-field label{
   display:block;
+  font-family:var(--lt-font-body);
   font-size:14px;
-  color:var(--navy);
-  margin-bottom:6px;
-  font-weight:600;
+  font-weight:400;
+  color:var(--lt-navy);
+  margin-bottom:var(--lt-label-gap);
 }
 
 .lt-input-wrap{
   position:relative;
 }
 
-.lt-input, .lt-select{
+.lt-input{
   width:100%;
-  padding:10px 14px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  background:#fff;
-  font-family:'Proxima Nova', Arial, sans-serif;
-  font-size:14px;
-  color:var(--body-text);
+  height:var(--lt-field-h);
+  padding:0 16px;
+  border-radius:var(--lt-radius-pill);
+  border:1px solid var(--lt-form-border);
+  background:var(--lt-white);
+  font-family:var(--lt-font-body);
+  font-size:var(--lt-body);
+  color:var(--lt-text);
   outline:none;
-  transition:border-color .15s ease;
+}
+.lt-input::placeholder{ color:rgba(20,48,95,0.6); }
+.lt-input:focus{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
+  border-color:var(--lt-form-border);
 }
 
-.lt-input:focus, .lt-select:focus{
-  border-color:var(--orange);
+.lt-affix{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(20,48,95,0.6);
+  font-size:var(--lt-body);
+  font-family:var(--lt-font-body);
+  pointer-events:none;
+}
+.lt-affix--prefix{ left:16px; }
+.lt-affix--suffix{ right:16px; }
+.lt-input-wrap .lt-input.lt-has-prefix{ padding-left:32px; }
+.lt-input-wrap .lt-input.lt-has-suffix{ padding-right:36px; }
+
+/* Row card (lump sum payments) */
+.lt-row-card{
+  position:relative;
+  background:var(--lt-white);
+  border:1.5px solid var(--lt-field-border);
+  border-radius:var(--lt-radius-field);
+  padding:6px 16px 16px 16px;
+  margin-bottom:12px;
+}
+.lt-row-card:last-of-type{ margin-bottom:0; }
+.lt-row-card .lt-row{ margin-bottom:0; padding-right:36px; }
+
+.lt-remove-btn{
+  position:absolute;
+  top:0;
+  right:0;
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:none;
+  color:var(--lt-navy);
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+}
+.lt-remove-btn:hover{ color:var(--lt-orange); }
+.lt-remove-btn:focus-visible{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
+}
+
+.lt-empty-note{
+  font-family:var(--lt-font-body);
+  font-size:var(--lt-body);
+  color:var(--lt-muted);
+  margin-bottom:12px;
 }
 
 .lt-lumpsum-list{
-  max-width:640px;
+  margin-bottom:12px;
 }
+.lt-lumpsum-list:empty{ margin-bottom:0; }
 
-.lt-lumpsum-row{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  align-items:end;
-  margin-bottom:10px;
-  padding:12px;
-  background:var(--ledger-bg);
-  border-radius:15px;
-}
-
-.lt-lumpsum-row label{
-  font-size:12px;
-  margin-bottom:4px;
-}
-
-.lt-remove-btn{
-  width:34px;
-  height:38px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#fff;
-  color:#b3392f;
+/* Buttons */
+.lt-btn-print{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:var(--lt-btn-height);
+  padding:var(--lt-btn-pad);
+  border-radius:22px;
+  border:none;
+  background:var(--lt-orange);
+  color:var(--lt-navy);
+  font-family:var(--lt-font-body);
+  font-weight:400;
   font-size:16px;
   cursor:pointer;
-  line-height:1;
+  margin-top:20px;
 }
-.lt-remove-btn:hover{ background:#fbeceb; }
+.lt-btn-print:hover{ opacity:0.92; }
+.lt-btn-print:focus-visible{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
+}
 
-.lt-add-btn{
-  max-width:320px;
+.lt-btn-add{
+  display:flex;
+  align-items:center;
+  justify-content:center;
   width:100%;
-  padding:10px 14px;
-  border-radius:15px;
-  border:1.5px dashed var(--orange);
-  background:#fff;
-  color:var(--orange);
-  font-family:'Proxima Nova', Arial, sans-serif;
-  font-weight:700;
-  font-size:14px;
+  height:var(--lt-btn-height);
+  padding:var(--lt-btn-pad);
+  border-radius:22px;
+  border:1px dashed var(--lt-orange);
+  background:var(--lt-white);
+  color:var(--lt-navy);
+  font-family:var(--lt-font-body);
+  font-weight:400;
+  font-size:16px;
   cursor:pointer;
-  margin-top:2px;
 }
-.lt-add-btn:hover{ background:rgba(255,140,3,0.06); }
-
-.lt-empty-note{
-  font-size:13px;
-  color:#8a8f98;
-  margin-bottom:10px;
-  font-style:italic;
+.lt-btn-add:focus-visible{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
 }
 
 /* Ledger / results panel */
 .lt-ledger{
-  background:var(--ledger-bg);
-  border-radius:18px;
-  padding:22px 24px;
-  width:100%;
+  background:var(--lt-blue);
+  border-radius:var(--lt-radius-field);
+  padding:16px 20px;
+  margin-bottom:16px;
 }
 
-.lt-ledger-columns{
+.lt-ledger-cols{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-bottom:18px;
+  gap:16px;
+}
+@media (max-width:750px){
+  .lt-ledger-cols{ grid-template-columns:1fr; }
 }
 
 .lt-ledger-col h4{
-  font-family:'Futura Condensed Extra Bold', sans-serif;
-  font-weight:800;
+  font-family:var(--lt-font-body);
+  font-weight:600;
   font-size:16px;
-  color:var(--navy);
+  color:var(--lt-navy);
   margin:0 0 12px 0;
-  letter-spacing:0;
 }
 
 .lt-result-row{
   margin-bottom:12px;
 }
+.lt-result-row:last-child{ margin-bottom:0; }
 
 .lt-result-label{
-  font-size:12.5px;
-  color:var(--navy);
+  font-family:var(--lt-font-body);
+  font-size:13px;
+  font-weight:400;
+  color:var(--lt-muted);
   margin-bottom:2px;
   display:flex;
   align-items:center;
@@ -240,89 +323,94 @@ html,body{
 }
 
 .lt-result-value{
-  font-size:18px;
+  font-family:var(--lt-font-body);
+  font-size:16px;
   font-weight:700;
-  color:var(--navy);
+  color:var(--lt-navy);
 }
 
-.lt-savings-block{
-  background:var(--navy);
-  border-radius:15px;
-  padding:18px 20px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
+/* Navy savings box */
+.lt-savings-box{
+  background:var(--lt-navy);
+  border-radius:12px;
+  padding:16px 20px 14px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
 }
 
-@media (max-width:600px){
-  .lt-savings-block{grid-template-columns:1fr;}
-  .lt-ledger-columns{grid-template-columns:1fr;}
+.lt-savings-label{
+  font-family:var(--lt-font-body);
+  font-size:14px;
+  font-weight:400;
+  color:var(--lt-white);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:2px;
 }
 
-.lt-savings-item .lt-result-label{
-  color:#cfdcee;
-}
-
-.lt-savings-item .lt-result-value{
-  color:var(--orange);
-  font-size:24px;
-  font-family:'Futura Condensed Extra Bold', sans-serif;
+.lt-savings-figure{
+  font-family:var(--lt-font-heading);
   font-weight:800;
-  letter-spacing:0;
+  font-size:var(--lt-number);
+  line-height:1.1;
+  color:var(--lt-orange);
 }
 
-/* Info bubble tooltip */
+/* Info icon + tooltip */
 .lt-info{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:15px;
-  height:15px;
+  width:16px;
+  height:16px;
   border-radius:50%;
-  background:var(--navy);
-  color:#fff;
-  font-size:10px;
+  background:var(--lt-navy);
+  color:var(--lt-white);
+  font-size:11px;
   font-weight:700;
-  font-family:Arial, sans-serif;
+  font-family:var(--lt-font-body);
   cursor:default;
   position:relative;
   flex-shrink:0;
 }
-
-.lt-savings-item .lt-info{
-  background:#fff;
-  color:var(--navy);
+.lt-savings-label .lt-info{
+  background:var(--lt-white);
+  color:var(--lt-navy);
 }
 
 .lt-info .lt-tooltip{
   display:none;
   position:absolute;
-  bottom:130%;
+  bottom:135%;
   left:50%;
   transform:translateX(-50%);
-  width:200px;
-  background:#fff;
-  color:var(--body-text);
-  border-radius:10px;
+  width:220px;
+  background:var(--lt-navy);
+  color:var(--lt-white);
+  border-radius:8px;
   padding:10px 12px;
-  font-size:12px;
+  font-size:13px;
   font-weight:400;
-  line-height:1.4;
-  box-shadow:0 4px 16px rgba(0,0,0,0.18);
+  line-height:1.45;
+  box-shadow:var(--lt-shadow);
   z-index:20;
   text-align:left;
+  font-family:var(--lt-font-body);
 }
+.lt-info:hover .lt-tooltip,
+.lt-info:focus-within .lt-tooltip{ display:block; }
+.lt-info{ tabindex:0; }
 
-.lt-info:hover .lt-tooltip{ display:block; }
-
-/* Collapsible sections (schedule + chart) */
+/* Collapsible section */
 .lt-collapsible{
-  margin-top:26px;
-  border-top:1px solid var(--border);
-  padding-top:20px;
+  margin-top:var(--lt-section-gap);
+  padding-top:var(--lt-section-gap);
+  border-top:1px solid var(--lt-field-border);
 }
 
-.lt-schedule-toggle{
+.lt-collapse-toggle{
   width:100%;
   display:flex;
   align-items:center;
@@ -330,24 +418,30 @@ html,body{
   background:none;
   border:none;
   cursor:pointer;
-  padding:6px 0;
-  font-family:'Futura Condensed Extra Bold', sans-serif;
+  padding:0;
+  font-family:var(--lt-font-heading);
   font-weight:800;
-  font-size:20px;
-  color:var(--navy);
+  font-size:var(--lt-h3);
+  color:var(--lt-orange);
+  text-align:left;
+}
+.lt-collapse-toggle:focus-visible{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
 }
 
-.lt-schedule-toggle .lt-chevron{
-  font-family:Arial, sans-serif;
-  font-size:16px;
-  transition:transform .2s ease;
+.lt-glyph{
+  font-family:var(--lt-font-body);
+  font-weight:700;
+  font-size:18px;
+  line-height:1;
+  width:18px;
+  text-align:center;
+  color:var(--lt-orange);
+  flex-shrink:0;
 }
 
-.lt-schedule-toggle.open .lt-chevron{
-  transform:rotate(180deg);
-}
-
-.lt-schedule-content{
+.lt-collapse-content{
   margin-top:16px;
 }
 
@@ -358,45 +452,50 @@ html,body{
 }
 
 .lt-tab-btn{
-  padding:8px 16px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  background:#fff;
-  color:var(--navy);
-  font-family:'Proxima Nova', Arial, sans-serif;
-  font-size:13px;
-  font-weight:600;
+  height:40px;
+  padding:0 20px;
+  border-radius:20px;
+  border:1px solid var(--lt-form-border);
+  background:var(--lt-white);
+  color:var(--lt-navy);
+  font-family:var(--lt-font-body);
+  font-size:14px;
+  font-weight:400;
   cursor:pointer;
 }
-
 .lt-tab-btn.active{
-  background:var(--navy);
-  color:#fff;
-  border-color:var(--navy);
+  background:var(--lt-navy);
+  color:var(--lt-white);
+  border-color:var(--lt-navy);
+}
+.lt-tab-btn:focus-visible{
+  outline:3px solid var(--lt-orange);
+  outline-offset:2px;
 }
 
 .lt-table-wrap{
   max-height:420px;
   overflow-y:auto;
-  border:1px solid var(--border);
-  border-radius:15px;
+  border:1px solid var(--lt-field-border);
+  border-radius:var(--lt-radius-field);
 }
 
 table.lt-schedule-table{
   width:100%;
   border-collapse:collapse;
-  font-size:12.5px;
+  font-size:13px;
+  font-family:var(--lt-font-body);
 }
 
 .lt-schedule-table thead th{
   position:sticky;
   top:0;
-  background:var(--navy);
-  color:#fff;
+  background:var(--lt-navy);
+  color:var(--lt-white);
   padding:10px 8px;
   text-align:right;
   font-weight:600;
-  font-size:11.5px;
+  font-size:12px;
 }
 .lt-schedule-table thead th:first-child{ text-align:left; }
 
@@ -404,22 +503,23 @@ table.lt-schedule-table{
   padding:7px 8px;
   text-align:right;
   border-bottom:1px solid #eef1f5;
-  color:var(--body-text);
+  color:var(--lt-text);
 }
-.lt-schedule-table tbody td:first-child{ text-align:left; font-weight:600; color:var(--navy); }
+.lt-schedule-table tbody td:first-child{ text-align:left; font-weight:600; color:var(--lt-navy); }
 .lt-schedule-table tbody tr:nth-child(even){ background:#f9fbfd; }
 .lt-schedule-table tbody tr.lt-lump-row td{ background:rgba(255,140,3,0.08); }
 
 .lt-note{
-  font-size:12px;
-  color:#8a8f98;
+  font-family:var(--lt-font-body);
+  font-size:var(--lt-body);
+  color:var(--lt-muted);
   margin-top:10px;
 }
 
 .lt-chart-container{
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:15px;
+  background:var(--lt-white);
+  border:1px solid var(--lt-field-border);
+  border-radius:var(--lt-radius-field);
   padding:16px 10px 6px 10px;
 }
 
@@ -428,8 +528,9 @@ table.lt-schedule-table{
   gap:24px;
   justify-content:center;
   margin-top:10px;
-  font-size:12.5px;
-  color:var(--navy);
+  font-size:13px;
+  font-family:var(--lt-font-body);
+  color:var(--lt-navy);
 }
 
 .lt-legend-item{
@@ -445,144 +546,161 @@ table.lt-schedule-table{
   display:inline-block;
 }
 
+/* Disclaimer */
+.lt-disclaimer{
+  margin-top:16px;
+  font-family:var(--lt-font-body);
+  font-size:11px;
+  font-weight:400;
+  color:var(--lt-muted);
+  line-height:1.55;
+}
+
 /* Print styles */
 @media print{
   body{ background:#fff; }
   .lt-card{ box-shadow:none; border-radius:0; padding:0; max-width:100%; }
-  .lt-print-btn{ display:none; }
-  .lt-add-btn, .lt-remove-btn{ display:none; }
-  .lt-schedule-toggle .lt-chevron{ display:none; }
+  .lt-results-col{ position:static; }
+  .lt-btn-print, .lt-btn-add, .lt-remove-btn{ display:none; }
+  .lt-info{ display:none; }
+  .lt-layout{ flex-direction:column; }
+  .lt-results-col{ width:100%; }
   .lt-tab-btn{ display:none; }
   .lt-table-wrap{ max-height:none; overflow:visible; }
-  .lt-collapsible{ break-inside:avoid; }
+  .lt-collapsible{ break-inside:avoid; border-top:none; }
   table.lt-schedule-table{ font-size:10.5px; }
   .lt-schedule-table thead th{ position:static; }
+  .lt-disclaimer{ font-size:10px; border-top:1px solid var(--lt-field-border); padding-top:10px; }
 }
 </style>
-<script>
-function makeEventId(){
-  return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-}
-window.relayPixelEvent = function(eventName, params, eventId){
-  window.parent.postMessage({ type: 'lt_pixel_event', event: eventName, params: params, eventId: eventId }, 'https://www.loantheory.com.au');
-};
-window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEventId());
-</script>
 </head>
 <body>
 
+<div class="lt-embed-pad">
 <div class="lt-card">
-  <div class="lt-header-row">
-    <h2 class="lt-title">Loan repayment & amortisation calculator</h2>
-    <button type="button" id="printBtn" class="lt-print-btn">
-      Print / Save as PDF
-    </button>
-  </div>
 
-  <div class="lt-section">
-    <h3 class="lt-subhead">Loan details</h3>
-    <div class="lt-field-grid">
-      <div class="lt-field">
-        <label for="loanAmount">Loan amount ($)</label>
-        <input type="text" inputmode="numeric" id="loanAmount" class="lt-input" value="600,000">
-      </div>
+  <div class="lt-layout">
+    <div class="lt-input-col">
 
-      <div class="lt-field">
-        <label for="interestRate">Interest rate (p.a.) (%)</label>
-        <input type="text" inputmode="decimal" id="interestRate" class="lt-input" value="5.99">
-      </div>
+      <div class="lt-section">
+        <h3 class="lt-section-heading">Loan details</h3>
 
-      <div class="lt-field">
-        <label for="loanTerm">Loan term (years)</label>
-        <input type="text" inputmode="numeric" id="loanTerm" class="lt-input" value="30">
-      </div>
-    </div>
-  </div>
-
-  <div class="lt-section">
-    <h3 class="lt-subhead">Extra repayments</h3>
-
-    <div class="lt-field lt-narrow">
-      <label for="extraMonthly">Extra repayment per month ($)</label>
-      <input type="text" inputmode="numeric" id="extraMonthly" class="lt-input" value="0">
-    </div>
-
-    <div class="lt-field">
-      <label>Lump sum payments</label>
-      <div id="lumpsumEmptyNote" class="lt-empty-note">No lump sum payments added yet.</div>
-      <div id="lumpsumList" class="lt-lumpsum-list"></div>
-      <button type="button" id="addLumpsum" class="lt-add-btn">+ Add a lump sum payment</button>
-    </div>
-  </div>
-
-  <div class="lt-section">
-    <div class="lt-ledger">
-      <div class="lt-ledger-columns">
-        <div class="lt-ledger-col">
-          <h4>Standard repayments</h4>
-          <div class="lt-result-row">
-            <div class="lt-result-label">Monthly repayment</div>
-            <div class="lt-result-value" id="stdMonthlyRepayment">$0</div>
-          </div>
-          <div class="lt-result-row">
-            <div class="lt-result-label">Time to pay off</div>
-            <div class="lt-result-value" id="stdTimeToPayOff">0 years</div>
-          </div>
-          <div class="lt-result-row">
-            <div class="lt-result-label">
-              Lifetime interest paid
-              <span class="lt-info">i<span class="lt-tooltip">The total interest paid over the life of the loan if only the scheduled repayment is made, with no extra repayments or lump sums.</span></span>
+        <div class="lt-row lt-row--single">
+          <div class="lt-field">
+            <label for="loanAmount">Loan amount</label>
+            <div class="lt-input-wrap">
+              <span class="lt-affix lt-affix--prefix">$</span>
+              <input type="text" inputmode="numeric" id="loanAmount" class="lt-input lt-has-prefix" value="600,000">
             </div>
-            <div class="lt-result-value" id="stdTotalInterest">$0</div>
           </div>
         </div>
 
-        <div class="lt-ledger-col">
-          <h4>With extra repayments</h4>
-          <div class="lt-result-row">
-            <div class="lt-result-label">Monthly repayment</div>
-            <div class="lt-result-value" id="extraMonthlyRepayment">$0</div>
-          </div>
-          <div class="lt-result-row">
-            <div class="lt-result-label">Time to pay off</div>
-            <div class="lt-result-value" id="extraTimeToPayOff">0 years</div>
-          </div>
-          <div class="lt-result-row">
-            <div class="lt-result-label">
-              Lifetime interest paid
-              <span class="lt-info">i<span class="lt-tooltip">The total interest paid over the life of the loan including any extra monthly repayments and lump sum payments entered.</span></span>
+        <div class="lt-row">
+          <div class="lt-field">
+            <label for="interestRate">Interest rate (p.a.)</label>
+            <div class="lt-input-wrap">
+              <input type="text" inputmode="decimal" id="interestRate" class="lt-input lt-has-suffix" value="6.59">
+              <span class="lt-affix lt-affix--suffix">%</span>
             </div>
-            <div class="lt-result-value" id="extraTotalInterest">$0</div>
+          </div>
+          <div class="lt-field">
+            <label for="loanTerm">Loan term (years)</label>
+            <input type="text" inputmode="numeric" id="loanTerm" class="lt-input" value="30">
           </div>
         </div>
       </div>
 
-      <div class="lt-savings-block">
+      <div class="lt-section">
+        <h3 class="lt-section-heading">Extra repayments</h3>
+
+        <div class="lt-row lt-row--single">
+          <div class="lt-field">
+            <label for="extraMonthly">Extra repayment per month</label>
+            <div class="lt-input-wrap">
+              <span class="lt-affix lt-affix--prefix">$</span>
+              <input type="text" inputmode="numeric" id="extraMonthly" class="lt-input lt-has-prefix" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="lt-field">
+          <label>Lump sum payments</label>
+          <div id="lumpsumEmptyNote" class="lt-empty-note">No lump sum payments added yet.</div>
+          <div id="lumpsumList" class="lt-lumpsum-list"></div>
+          <button type="button" id="addLumpsum" class="lt-btn-add">+ Add another lump sum payment</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lt-results-col">
+      <div class="lt-ledger">
+        <div class="lt-ledger-cols">
+          <div class="lt-ledger-col">
+            <h4>Standard repayments</h4>
+            <div class="lt-result-row">
+              <div class="lt-result-label">Monthly repayment</div>
+              <div class="lt-result-value" id="stdMonthlyRepayment">$0</div>
+            </div>
+            <div class="lt-result-row">
+              <div class="lt-result-label">Time to pay off</div>
+              <div class="lt-result-value" id="stdTimeToPayOff">0 years</div>
+            </div>
+            <div class="lt-result-row">
+              <div class="lt-result-label">
+                Lifetime interest paid
+                <span class="lt-info" tabindex="0">i<span class="lt-tooltip">The total interest paid over the life of the loan if only the scheduled repayment is made, with no extra repayments or lump sums.</span></span>
+              </div>
+              <div class="lt-result-value" id="stdTotalInterest">$0</div>
+            </div>
+          </div>
+
+          <div class="lt-ledger-col">
+            <h4>With extra repayments</h4>
+            <div class="lt-result-row">
+              <div class="lt-result-label">Monthly repayment</div>
+              <div class="lt-result-value" id="extraMonthlyRepayment">$0</div>
+            </div>
+            <div class="lt-result-row">
+              <div class="lt-result-label">Time to pay off</div>
+              <div class="lt-result-value" id="extraTimeToPayOff">0 years</div>
+            </div>
+            <div class="lt-result-row">
+              <div class="lt-result-label">
+                Lifetime interest paid
+                <span class="lt-info" tabindex="0">i<span class="lt-tooltip">The total interest paid over the life of the loan including any extra monthly repayments and lump sum payments entered.</span></span>
+              </div>
+              <div class="lt-result-value" id="extraTotalInterest">$0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lt-savings-box">
         <div class="lt-savings-item">
-          <div class="lt-result-label">
+          <div class="lt-savings-label">
             Interest saving
-            <span class="lt-info">i<span class="lt-tooltip">How much less interest is paid over the life of the loan as a result of the extra repayments and lump sum payments entered, compared to the standard scheduled repayments.</span></span>
+            <span class="lt-info" tabindex="0">i<span class="lt-tooltip">How much less interest is paid over the life of the loan as a result of the extra repayments and lump sum payments entered, compared to the standard scheduled repayments.</span></span>
           </div>
-          <div class="lt-result-value" id="interestSaving">$0</div>
+          <div class="lt-savings-figure" id="interestSaving">$0</div>
         </div>
         <div class="lt-savings-item">
-          <div class="lt-result-label">
+          <div class="lt-savings-label">
             Time saved
-            <span class="lt-info">i<span class="lt-tooltip">How much sooner the loan is paid off as a result of the extra repayments and lump sum payments entered.</span></span>
+            <span class="lt-info" tabindex="0">i<span class="lt-tooltip">How much sooner the loan is paid off as a result of the extra repayments and lump sum payments entered.</span></span>
           </div>
-          <div class="lt-result-value" id="timeSaving">0 years</div>
+          <div class="lt-savings-figure" id="timeSaving">0 years</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="lt-collapsible">
-    <button type="button" id="chartToggle" class="lt-schedule-toggle">
+    <button type="button" id="chartToggle" class="lt-collapse-toggle">
       <span>Loan balance over time</span>
-      <span class="lt-chevron">&#9662;</span>
+      <span class="lt-glyph" id="chartGlyph">+</span>
     </button>
-
-    <div id="chartContent" class="lt-schedule-content" hidden>
+    <div id="chartContent" class="lt-collapse-content" hidden>
       <div class="lt-chart-container">
         <div id="chartContainer"></div>
         <div class="lt-chart-legend">
@@ -594,12 +712,11 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
   </div>
 
   <div class="lt-collapsible">
-    <button type="button" id="scheduleToggle" class="lt-schedule-toggle">
+    <button type="button" id="scheduleToggle" class="lt-collapse-toggle">
       <span>Amortisation schedule</span>
-      <span class="lt-chevron">&#9662;</span>
+      <span class="lt-glyph" id="scheduleGlyph">+</span>
     </button>
-
-    <div id="scheduleContent" class="lt-schedule-content" hidden>
+    <div id="scheduleContent" class="lt-collapse-content" hidden>
       <div class="lt-schedule-tabs">
         <button type="button" class="lt-tab-btn active" data-tab="extra">With extra repayments</button>
         <button type="button" class="lt-tab-btn" data-tab="standard">Standard</button>
@@ -625,24 +742,17 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
     </div>
   </div>
 
+  <button type="button" id="printBtn" class="lt-btn-print">Print / Save as PDF</button>
+
+  <div class="lt-disclaimer">
+    Figures shown are estimates only, based on the information entered, and assume no further changes to your interest rate, repayments or loan terms. Actual repayments and interest charged will vary depending on your lender, loan product, and changes to interest rates over the life of the loan. This is general information only and does not take into account your personal financial situation — it is not personal credit advice. The Theory Group Pty Ltd Trading as Loan Theory | ABN: 32 683 569 995 | Credit Representative 567843 is a Credit Representative of Connective Credit Services Pty Ltd | 389328
+  </div>
+
+</div>
 </div>
 
 <script>
 (function(){
-
-  var CALC_NAME = 'LR Tool 01';
-  var hasEngaged = false;
-  function trackEngagement(){
-    if(hasEngaged) return;
-    hasEngaged = true;
-    window.relayPixelEvent('LRTool01Engaged', { content_name: CALC_NAME }, makeEventId());
-  }
-  var hasCompletedRegistration = false;
-  window.trackPrint = function(){
-    if(hasCompletedRegistration) return;
-    hasCompletedRegistration = true;
-    window.relayPixelEvent('LRToolPrint', { content_name: CALC_NAME }, makeEventId());
-  };
 
   function parseNum(str){
     if(typeof str !== 'string') return Number(str) || 0;
@@ -678,10 +788,8 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
     return parts.join(', ');
   }
 
-  // Comma-formatted currency inputs
   function attachCommaFormatting(input){
     input.addEventListener('input', function(){
-      trackEngagement();
       var caretFromEnd = input.value.length - input.selectionStart;
       var raw = parseNum(input.value);
       input.value = raw === 0 ? '' : formatNumberInput(raw);
@@ -702,8 +810,8 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
 
   attachCommaFormatting(loanAmountEl);
   attachCommaFormatting(extraMonthlyEl);
-  interestRateEl.addEventListener('input', function(){ trackEngagement(); recalculate(); });
-  loanTermEl.addEventListener('input', function(){ trackEngagement(); recalculate(); });
+  interestRateEl.addEventListener('input', recalculate);
+  loanTermEl.addEventListener('input', recalculate);
 
   // ---- Lump sum rows ----
   var lumpsumList = document.getElementById('lumpsumList');
@@ -714,25 +822,30 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
   function addLumpsumRow(amount, month){
     var id = 'lump_' + (lumpsumIdCounter++);
     var row = document.createElement('div');
-    row.className = 'lt-lumpsum-row';
+    row.className = 'lt-row-card';
     row.dataset.id = id;
     row.innerHTML =
-      '<div>' +
-        '<label>Lump sum amount ($)</label>' +
-        '<input type="text" inputmode="numeric" class="lt-input lump-amount" value="' + formatNumberInput(amount||0) + '">' +
-      '</div>' +
-      '<div>' +
-        '<label>Month paid</label>' +
-        '<input type="number" min="1" class="lt-input lump-month" value="' + (month||12) + '">' +
-      '</div>' +
-      '<button type="button" class="lt-remove-btn" title="Remove">&times;</button>';
+      '<button type="button" class="lt-remove-btn" title="Remove">&times;</button>' +
+      '<div class="lt-row">' +
+        '<div class="lt-field">' +
+          '<label>Lump sum amount</label>' +
+          '<div class="lt-input-wrap">' +
+            '<span class="lt-affix lt-affix--prefix">$</span>' +
+            '<input type="text" inputmode="numeric" class="lt-input lt-has-prefix lump-amount" value="' + formatNumberInput(amount||0) + '">' +
+          '</div>' +
+        '</div>' +
+        '<div class="lt-field">' +
+          '<label>Month paid</label>' +
+          '<input type="number" min="1" class="lt-input lump-month" value="' + (month||12) + '">' +
+        '</div>' +
+      '</div>';
 
     lumpsumList.appendChild(row);
     lumpsumRows.push(id);
 
     var amountInput = row.querySelector('.lump-amount');
     attachCommaFormatting(amountInput);
-    row.querySelector('.lump-month').addEventListener('input', function(){ trackEngagement(); recalculate(); });
+    row.querySelector('.lump-month').addEventListener('input', recalculate);
     row.querySelector('.lt-remove-btn').addEventListener('click', function(){
       row.remove();
       lumpsumRows = lumpsumRows.filter(function(r){ return r !== id; });
@@ -754,7 +867,7 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
 
   function getLumpSums(){
     var sums = [];
-    lumpsumList.querySelectorAll('.lt-lumpsum-row').forEach(function(row){
+    lumpsumList.querySelectorAll('.lt-row-card').forEach(function(row){
       var amount = parseNum(row.querySelector('.lump-amount').value);
       var month = parseInt(row.querySelector('.lump-month').value, 10) || 0;
       if(amount > 0 && month > 0){
@@ -918,7 +1031,7 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
       var val = maxVal * t/yTicks;
       var yy = yPos(val);
       gridLines += '<line x1="'+padL+'" y1="'+yy.toFixed(2)+'" x2="'+(w-padR)+'" y2="'+yy.toFixed(2)+'" stroke="#e3e9f0" stroke-width="1"/>';
-      yLabels += '<text x="'+(padL-8)+'" y="'+(yy+4).toFixed(2)+'" text-anchor="end" font-size="11" fill="#8a8f98">'+formatCompactCurrency(val)+'</text>';
+      yLabels += '<text x="'+(padL-8)+'" y="'+(yy+4).toFixed(2)+'" text-anchor="end" font-size="11" fill="#5A6575">'+formatCompactCurrency(val)+'</text>';
     }
 
     var totalYears = Math.ceil(maxMonths/12);
@@ -927,7 +1040,7 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
     for(var yr=0; yr<=totalYears; yr+=yearStep){
       var mo = Math.min(yr*12, maxMonths);
       var xx = xPos(mo);
-      xLabels += '<text x="'+xx.toFixed(2)+'" y="'+(h-padB+18)+'" text-anchor="middle" font-size="11" fill="#8a8f98">Yr '+yr+'</text>';
+      xLabels += '<text x="'+xx.toFixed(2)+'" y="'+(h-padB+18)+'" text-anchor="middle" font-size="11" fill="#5A6575">Yr '+yr+'</text>';
     }
 
     var svg = '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;font-family:Proxima Nova, Arial, sans-serif;">' +
@@ -941,31 +1054,33 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
     container.innerHTML = svg;
   }
 
-  document.getElementById('scheduleToggle').addEventListener('click', function(){
-    var content = document.getElementById('scheduleContent');
-    var isHidden = content.hasAttribute('hidden');
-    if(isHidden){
-      content.removeAttribute('hidden');
-      this.classList.add('open');
-      renderSchedule();
-    } else {
-      content.setAttribute('hidden','');
-      this.classList.remove('open');
-    }
-  });
+  function toggleCollapsible(toggleBtn, content, glyphEl, onOpen){
+    toggleBtn.addEventListener('click', function(){
+      var isHidden = content.hasAttribute('hidden');
+      if(isHidden){
+        content.removeAttribute('hidden');
+        glyphEl.textContent = '−';
+        if(onOpen) onOpen();
+      } else {
+        content.setAttribute('hidden','');
+        glyphEl.textContent = '+';
+      }
+    });
+  }
 
-  document.getElementById('chartToggle').addEventListener('click', function(){
-    var content = document.getElementById('chartContent');
-    var isHidden = content.hasAttribute('hidden');
-    if(isHidden){
-      content.removeAttribute('hidden');
-      this.classList.add('open');
-      renderChart();
-    } else {
-      content.setAttribute('hidden','');
-      this.classList.remove('open');
-    }
-  });
+  toggleCollapsible(
+    document.getElementById('scheduleToggle'),
+    document.getElementById('scheduleContent'),
+    document.getElementById('scheduleGlyph'),
+    renderSchedule
+  );
+
+  toggleCollapsible(
+    document.getElementById('chartToggle'),
+    document.getElementById('chartContent'),
+    document.getElementById('chartGlyph'),
+    renderChart
+  );
 
   document.querySelectorAll('.lt-tab-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -978,7 +1093,6 @@ window.relayPixelEvent('LRToolPageView', { content_name: 'LR Tool 01' }, makeEve
 
   // ---- Print / Save as PDF ----
   document.getElementById('printBtn').addEventListener('click', function(){
-    trackPrint();
     var scheduleContent = document.getElementById('scheduleContent');
     var chartContent = document.getElementById('chartContent');
     var scheduleWasHidden = scheduleContent.hasAttribute('hidden');
