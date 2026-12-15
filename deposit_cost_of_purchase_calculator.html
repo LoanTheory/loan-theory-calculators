@@ -32,130 +32,189 @@ window.relayPixelEvent('DPToolPageView', { content_name: 'DP Tool' }, makeEventI
   font-display:swap;
 }
 :root{
-  --orange:#FF8C03;
-  --navy:#14305F;
-  --ledger-bg:#F3F8FC;
-  --body-text:#414141;
-  --muted:#7C8CA6;
-  --border:#D5DCE6;
-  --white:#FFFFFF;
-  --dark-label:#C7D4E8;
+  /* Colours */
+  --lt-navy:#14305F;
+  --lt-orange:#FF8C03;
+  --lt-blue:#DEEBFB;
+  --lt-text:#414141;
+  --lt-white:#FFFFFF;
+  --lt-muted:#5A6575;
+  --lt-field-border:#CBD6E2;
+  --lt-form-border:rgba(20,48,95,0.6);
+  --lt-font-form:'Proxima Nova','proxima-nova',Arial,sans-serif;
+  --lt-field-h:42px;
+  --lt-radius-pill:21px;
+  --lt-choice-selected:#F3F8FC;
 
-  --banner-positive-bg:#E6F4EA;   --banner-positive-text:#1E7B34;
-  --banner-negative-bg:#FDEAEA;   --banner-negative-text:#B42318;
-  --banner-neutral-bg:#FFF3DF;    --banner-neutral-text:#8A5A00;
+  /* Banner tones */
+  --lt-positive-bg:#E6F4EA; --lt-positive-text:#1E7B34;
+  --lt-negative-bg:#FDEAEA; --lt-negative-text:#B42318;
+  --lt-neutral-bg:#FFF3DF;  --lt-neutral-text:#8A5A00;
 
-  --heading-font:'Futura Condensed Extra Bold','Arial Narrow',sans-serif;
-  --body-font:'Proxima Nova',Arial,sans-serif;
+  /* Fonts */
+  --lt-font-heading:'Futura Condensed Extra Bold','Futura',sans-serif;
+  --lt-font-body:'Proxima Nova','proxima-nova',Arial,sans-serif;
+
+  /* Type scale, desktop */
+  --lt-h3:24px;
+  --lt-body:16px;
+  --lt-number:42px;
+  --lt-lh-h3:1.25;
+  --lt-lh-body:1.6;
+
+  /* Shape */
+  --lt-radius-card:22px;
+  --lt-radius-field:15px;
+  --lt-radius-tag:8px;
+  --lt-shadow:0 8px 24px rgba(20,48,95,0.09);
+
+  /* Spacing */
+  --lt-pad-card:52px;
+  --lt-pad-x:44px;
+  --lt-pad-bottom:52px;
+  --lt-btn-height:44px;
+  --lt-btn-pad:8px 28px;
+  --lt-field-gap:16px;
+  --lt-label-gap:8px;
+  --lt-section-gap:28px;
 }
 
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
-body{background:var(--white);font-family:var(--body-font);color:var(--body-text);}
+body{background:var(--lt-white);font-family:var(--lt-font-body);font-size:var(--lt-body);line-height:var(--lt-lh-body);color:var(--lt-text);padding:12px;}
 
 .calc-container{
-  max-width:900px;
+  max-width:1200px;
   margin:0 auto;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:18px;
-  box-shadow:none;
-  padding:20px 24px 22px;
+  background:var(--lt-white);
+  border:none;
+  border-radius:var(--lt-radius-card);
+  box-shadow:var(--lt-shadow);
+  padding:var(--lt-pad-card) var(--lt-pad-x) var(--lt-pad-bottom);
 }
 
-.section-heading{
-  font-family:var(--heading-font);
-  font-size:18px;
-  font-weight:800;
-  color:var(--navy);
-  text-transform:uppercase;
-  letter-spacing:-0.02em;
-  line-height:1.2;
-  margin:22px 0 10px;
+/* Two-pane layout */
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 400px;
+  gap:40px;
+  align-items:start;
 }
-.section-heading:first-child{margin-top:0;}
+.pane-results{position:sticky;top:16px;}
+.section{margin-bottom:var(--lt-section-gap);}
+.section:last-child{margin-bottom:0;}
+.results-section{margin-top:var(--lt-section-gap);}
+
+.section-heading{
+  font-family:var(--lt-font-heading);
+  font-size:var(--lt-h3);
+  font-weight:800;
+  color:var(--lt-orange);
+  line-height:var(--lt-lh-h3);
+  margin:0 0 14px;
+}
 
 /* Fields */
 .field-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:12px 16px;
-  margin-bottom:12px;
+  gap:var(--lt-field-gap);
+  margin-bottom:var(--lt-field-gap);
 }
+.field-grid:last-child{margin-bottom:0;}
 .field-grid .full{grid-column:1 / -1;}
-.field-row{margin-bottom:12px;}
+.field-row{margin-bottom:var(--lt-field-gap);}
+.field[hidden]{display:none;}
 .field label,
 .field-label{
   display:block;
-  font-family:var(--body-font);
-  font-size:12px;
-  font-weight:600;
-  color:var(--navy);
-  margin-bottom:4px;
+  font-family:var(--lt-font-form);
+  font-size:14px;
+  font-weight:400;
+  line-height:1.3;
+  color:var(--lt-navy);
+  margin-bottom:var(--lt-label-gap);
 }
-.field-hint{font-size:11px;line-height:1.4;color:var(--muted);margin-top:4px;}
 
 .input-wrap{position:relative;}
 .input-wrap .affix{
   position:absolute;
-  left:12px;
+  left:16px;
   top:50%;
   transform:translateY(-50%);
-  color:var(--muted);
-  font:14px var(--body-font);
+  color:var(--lt-form-border);
+  font:16px var(--lt-font-form);
   pointer-events:none;
 }
-.input-wrap input{
+.input-wrap input,
+.select-wrap select{
   width:100%;
-  padding:8px 10px 8px 26px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  background:var(--white);
-  font:14px var(--body-font);
-  color:var(--body-text);
+  height:var(--lt-field-h);
+  padding:0 16px;
+  border:1px solid var(--lt-form-border);
+  border-radius:var(--lt-radius-pill);
+  background:var(--lt-white);
+  font:16px var(--lt-font-form);
+  color:var(--lt-text);
 }
-.input-wrap input:focus{border-color:var(--orange);outline:none;}
+.input-wrap input{padding-left:32px;}
+.input-wrap input::placeholder{color:var(--lt-form-border);}
+.select-wrap select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:44px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8'><path d='M1 1l6 6 6-6' fill='none' stroke='%2314305F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 18px center;
+}
+.input-wrap input:focus,
+.select-wrap select:focus,
+.toggle-btn:focus-visible,
+.btn-print:focus-visible,
+.info:focus-visible{outline:3px solid var(--lt-orange);outline-offset:2px;}
 
-/* Tab toggles */
-.toggle-group{display:flex;flex-wrap:wrap;gap:6px;}
+/* Choice toggles */
+.toggle-group{display:flex;flex-wrap:wrap;gap:8px;}
 .toggle-btn{
   flex:1 1 0;
   min-width:0;
+  height:var(--lt-field-h);
   text-align:center;
-  background:var(--white);
-  color:var(--navy);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:8px 10px;
-  font:600 13px var(--body-font);
+  background:var(--lt-white);
+  color:var(--lt-navy);
+  border:1px solid var(--lt-form-border);
+  border-radius:var(--lt-radius-pill);
+  padding:0 12px;
+  font:400 16px var(--lt-font-form);
   cursor:pointer;
 }
-.toggle-btn.active{background:var(--navy);border-color:var(--navy);color:var(--white);}
-.toggle-btn:focus-visible{outline:2px solid var(--orange);outline-offset:1px;}
-.toggle-group.states .toggle-btn{flex:1 1 56px;}
+.toggle-btn.active{background:var(--lt-navy);border-color:var(--lt-navy);color:var(--lt-white);}
+.toggle-group.states .toggle-btn{flex:1 1 56px;padding:0 6px;}
 
 /* Banners */
-.banner{border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.4;margin-top:10px;}
-.banner-positive{background:var(--banner-positive-bg);color:var(--banner-positive-text);}
-.banner-negative{background:var(--banner-negative-bg);color:var(--banner-negative-text);}
-.banner-neutral{background:var(--banner-neutral-bg);color:var(--banner-neutral-text);}
-.field .banner{margin-top:6px;}
+.banner{border-radius:10px;padding:12px 16px;font-size:16px;line-height:1.5;margin-top:12px;}
+.banner:first-child{margin-top:0;}
+.banner-positive{background:var(--lt-positive-bg);color:var(--lt-positive-text);}
+.banner-negative{background:var(--lt-negative-bg);color:var(--lt-negative-text);}
+.banner-neutral{background:var(--lt-neutral-bg);color:var(--lt-neutral-text);}
+.field .banner{margin-top:8px;}
 
-/* Info tooltip */
+/* Info icon and tooltip */
 .info{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:14px;
-  height:14px;
+  width:16px;
+  height:16px;
   border-radius:50%;
-  background:var(--navy);
-  color:var(--white);
-  font-size:10px;
+  background:var(--lt-navy);
+  color:var(--lt-white);
+  font-family:var(--lt-font-body);
+  font-size:11px;
   font-weight:700;
   font-style:normal;
   line-height:1;
-  margin-left:5px;
+  margin-left:6px;
   position:relative;
   cursor:default;
   vertical-align:middle;
@@ -163,96 +222,112 @@ body{background:var(--white);font-family:var(--body-font);color:var(--body-text)
 .info .tip{
   display:none;
   position:absolute;
-  top:20px;
-  left:0;
-  width:200px;
-  background:var(--navy);
-  color:var(--white);
-  font-size:11px;
+  bottom:calc(100% + 8px);
+  left:-8px;
+  width:220px;
+  background:var(--lt-navy);
+  color:var(--lt-white);
+  font-size:13px;
   font-weight:400;
-  line-height:1.4;
-  padding:8px 10px;
-  border-radius:8px;
+  line-height:1.45;
+  padding:10px 12px;
+  border-radius:var(--lt-radius-tag);
+  box-shadow:var(--lt-shadow);
   z-index:5;
   text-align:left;
 }
 .info:hover .tip,
 .info:focus .tip{display:block;}
 
-/* Ledger panels */
-.ledger{background:var(--ledger-bg);border-radius:15px;padding:14px;}
-.ledger-title,
-.tier-title{
-  font-family:var(--heading-font);
-  font-size:16px;
-  font-weight:800;
-  color:var(--navy);
-  text-transform:uppercase;
-  letter-spacing:-0.01em;
-  line-height:1.2;
-  margin:0 0 6px;
-}
+/* Results panels */
+.ledger{background:var(--lt-blue);border-radius:var(--lt-radius-field);padding:16px 20px;}
 .ledger-row{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  gap:12px;
-  padding:5px 0;
+  gap:16px;
+  padding:6px 0;
 }
-.ledger-row > span{font-size:12px;color:var(--navy);}
-.ledger-row b{font-size:17px;font-weight:700;color:var(--navy);white-space:nowrap;}
-.ledger-row.total{margin-top:4px;}
-.ledger-row.total > span{font-weight:600;}
+.ledger-row > span{font-size:16px;font-weight:600;color:var(--lt-navy);line-height:1.4;}
+.ledger-row b{font-size:16px;font-weight:700;color:var(--lt-navy);white-space:nowrap;}
+.ledger-row.total{margin-top:6px;}
 
 /* Deposit options */
-.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.tier-card{background:var(--ledger-bg);border-radius:15px;padding:14px;}
-.tier-title{margin:0;}
-.tier-sub{font-size:11px;color:var(--muted);margin:0 0 6px;}
-.group-head{
-  font-size:11px;
-  font-weight:600;
-  color:var(--navy);
-  text-transform:uppercase;
-  letter-spacing:0.03em;
-  margin:10px 0 2px;
-}
-.savings-box{background:var(--navy);border-radius:12px;padding:12px;margin-top:12px;}
-.sb-label{font-size:11px;font-weight:400;color:var(--dark-label);margin-bottom:2px;}
-.sb-value{
-  font-family:var(--heading-font);
-  font-size:19px;
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lt-field-gap);}
+.tier-card{background:var(--lt-blue);border-radius:var(--lt-radius-field);padding:16px 20px;}
+.tier-title{
+  font-family:var(--lt-font-heading);
+  font-size:20px;
   font-weight:800;
-  letter-spacing:-0.01em;
-  color:var(--orange);
+  color:var(--lt-orange);
+  line-height:1.25;
+  margin:0;
 }
-.tier-card .banner{font-size:12px;padding:8px 12px;}
+.tier-sub{font-size:13px;color:var(--lt-muted);margin:0 0 8px;}
+.group-head{
+  font-size:13px;
+  font-weight:600;
+  color:var(--lt-muted);
+  margin:12px 0 2px;
+}
+.savings-box{background:var(--lt-navy);border-radius:12px;padding:16px 20px 14px;margin-top:16px;}
+.sb-label{font-size:14px;font-weight:400;color:var(--lt-white);margin-bottom:2px;line-height:1.4;}
+.sb-value{
+  font-family:var(--lt-font-heading);
+  font-size:var(--lt-number);
+  font-weight:800;
+  line-height:1.1;
+  color:var(--lt-orange);
+}
+.tier-card .banner{margin-top:12px;}
 
 /* Print button and disclaimer */
 .btn-print{
   display:block;
   width:100%;
+  height:var(--lt-btn-height);
   text-align:center;
-  background:var(--orange);
-  color:var(--white);
+  background:var(--lt-orange);
+  color:var(--lt-navy);
   border:none;
   border-radius:22px;
-  font:700 14px var(--body-font);
-  padding:12px 16px;
-  margin-top:18px;
+  font:400 16px var(--lt-font-body);
+  padding:var(--lt-btn-pad);
+  margin-top:20px;
   cursor:pointer;
 }
 .btn-print:hover{opacity:0.92;}
-.disclaimer{font-size:11px;line-height:1.4;color:var(--muted);margin:14px 0 0;}
+.note{font-size:16px;line-height:1.5;color:var(--lt-muted);margin:16px 0 0;}
+.note[hidden]{display:none;}
+.disclaimer{font-size:11px;line-height:1.55;color:var(--lt-muted);margin:16px 0 0;}
 
 .print-header,.print-footer{display:none;}
+
+/* Keep breakpoint overrides last */
+@media (max-width:1000px){
+  :root{--lt-h3:20px;--lt-number:35px;}
+  .layout{grid-template-columns:1fr;gap:var(--lt-section-gap);}
+  .pane-results{position:static;}
+  .tier-grid{grid-template-columns:1fr;}
+}
+@media (max-width:750px){
+  :root{--lt-pad-card:32px;--lt-pad-x:24px;--lt-pad-bottom:40px;--lt-section-gap:24px;}
+  .field-grid{grid-template-columns:1fr;}
+  .ledger{padding:14px 16px;}
+  .savings-box{padding:14px 16px 12px;}
+}
 
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body{padding:0;}
-  .calc-container{border:none;padding:0;}
+  .calc-container{box-shadow:none;border-radius:0;padding:0;max-width:none;}
   .btn-print,.info,.disclaimer{display:none !important;}
-  .tier-card{break-inside:avoid;}
+  .layout{grid-template-columns:1fr;gap:20px;}
+  .pane-results{position:static;}
+  .tier-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .tier-card{break-inside:avoid;padding:12px 14px;}
+  .sb-value{font-size:28px;}
+  .tier-card .ledger-row > span,.tier-card .ledger-row b{font-size:13px;}
   .print-header{
     display:flex;
     justify-content:space-between;
@@ -260,32 +335,22 @@ body{background:var(--white);font-family:var(--body-font);color:var(--body-text)
     gap:16px;
     padding-bottom:10px;
     margin-bottom:14px;
-    border-bottom:2px solid var(--navy);
+    border-bottom:2px solid var(--lt-navy);
   }
   .print-logo{height:34px;width:auto;display:block;}
-  .print-meta{text-align:right;font-size:11px;color:var(--muted);line-height:1.4;}
-  .print-meta b{display:block;font-size:13px;color:var(--navy);font-weight:600;}
+  .print-meta{text-align:right;font-size:11px;color:var(--lt-muted);line-height:1.4;}
+  .print-meta b{display:block;font-size:13px;color:var(--lt-navy);font-weight:600;}
   .print-footer{
     display:block;
     margin-top:16px;
     padding-top:8px;
-    border-top:1px solid var(--border);
+    border-top:1px solid var(--lt-field-border);
     font-size:10px;
     font-weight:400;
-    color:var(--muted);
+    color:var(--lt-muted);
     line-height:1.5;
   }
   .print-footer p{margin:0;}
-}
-
-/* Responsive: keep these last */
-@media (max-width:900px){
-  .tier-grid{grid-template-columns:1fr;}
-}
-@media (max-width:600px){
-  .calc-container{padding:16px 14px 18px;}
-  .field-grid{grid-template-columns:1fr;gap:12px;}
-  .section-heading{margin-top:18px;}
 }
 </style>
 </head>
@@ -298,100 +363,115 @@ body{background:var(--white);font-family:var(--body-font);color:var(--body-text)
     <div class="print-meta"><b>Deposit &amp; Cost of Purchase Calculator</b>Prepared <span id="printDate"></span></div>
   </div>
 
-  <h2 class="section-heading">Your details</h2>
+  <div class="layout">
+    <div class="pane-inputs">
 
-  <div class="field-row">
-    <span class="field-label">State</span>
-    <div class="toggle-group states" id="stateTabs" role="group" aria-label="State"></div>
+      <div class="section">
+        <h2 class="section-heading">Your details</h2>
+
+        <div class="field-row">
+          <span class="field-label">State</span>
+          <div class="toggle-group states" id="stateTabs" role="group" aria-label="State"></div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <span class="field-label">First home buyer</span>
+            <div class="toggle-group" id="fhbToggle" role="group" aria-label="First home buyer">
+              <button type="button" class="toggle-btn active" data-val="yes">Yes</button>
+              <button type="button" class="toggle-btn" data-val="no">No</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="typeSelect">Property type</label>
+            <div class="select-wrap">
+              <select id="typeSelect">
+                <option value="established" selected>Established</option>
+                <option value="new">New or off the plan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid" id="landLocationGrid">
+          <div class="field" id="landField">
+            <span class="field-label">Vacant land or to be built<span class="info" tabindex="0" aria-label="More information">i<span class="tip">Choose Yes if you are buying a block of land and building on it. Stamp duty, transfer and registration fees are worked out on the land price, and the deposit is worked out on land plus build.</span></span></span>
+            <div class="toggle-group" id="landToggle" role="group" aria-label="Vacant land or to be built">
+              <button type="button" class="toggle-btn active" data-val="no">No</button>
+              <button type="button" class="toggle-btn" data-val="yes">Yes</button>
+            </div>
+          </div>
+          <div class="field" id="locationField">
+            <label for="locationSelect">Property location<span class="info" tabindex="0" aria-label="More information">i<span class="tip">Sets the First Home Guarantee price cap. Capital cities and designated regional centres have a higher cap than other areas.</span></span></label>
+            <div class="select-wrap">
+              <select id="locationSelect">
+                <option value="capital" selected>Capital or regional centre</option>
+                <option value="other">Elsewhere</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full" id="priceField">
+            <label for="price" id="priceLabel">Goal purchase price</label>
+            <div class="input-wrap">
+              <span class="affix">$</span>
+              <input type="text" id="price" inputmode="numeric" value="650,000" autocomplete="off">
+            </div>
+            <div class="banner banner-neutral" id="priceNotice" hidden>Enter a purchase price to see your results.</div>
+          </div>
+          <div class="field" id="buildField" hidden>
+            <label for="buildCost">Cost to build home</label>
+            <div class="input-wrap">
+              <span class="affix">$</span>
+              <input type="text" id="buildCost" inputmode="numeric" value="400,000" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-heading">Other purchase costs</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="lenderFee">Lender setup fee (budget)</label>
+            <div class="input-wrap">
+              <span class="affix">$</span>
+              <input type="text" id="lenderFee" inputmode="numeric" value="500" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="conveyFee">Conveyancing fee (budget)</label>
+            <div class="input-wrap">
+              <span class="affix">$</span>
+              <input type="text" id="conveyFee" inputmode="numeric" value="2,500" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="pane-results">
+      <h2 class="section-heading">Cost of purchase breakdown</h2>
+      <div class="ledger">
+        <div class="ledger-row"><span>Stamp duty (after any concession)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government tax paid on the purchase. It is worked out on the price (the land price if you are building), and any first home buyer concession is already taken off.</span></span></span><b id="outDuty"></b></div>
+        <div class="ledger-row"><span>Transfer fee<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government fee to record the change of ownership on the title when you buy. It rises with the purchase price.</span></span></span><b id="outTransferFee"></b></div>
+        <div class="ledger-row"><span>Mortgage registration fee<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government fee to register the lender's mortgage on the property title.</span></span></span><b id="outMortRegFee"></b></div>
+        <div class="ledger-row"><span>Lender setup fee (budget)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">An upfront application or establishment fee some lenders charge to set up the loan. Many lenders charge nothing, so this is a budget you can change above.</span></span></span><b id="outLenderFee"></b></div>
+        <div class="ledger-row"><span>Conveyancing fee (budget)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">What a conveyancer or solicitor charges to handle the legal side of the purchase, including contract review, searches and settlement. It is a budget you can change above.</span></span></span><b id="outConveyFee"></b></div>
+        <div class="ledger-row"><span>Est. Lenders Mortgage Insurance at 95% LVR<span class="info" tabindex="0" aria-label="More information">i<span class="tip">Shown for a 5% deposit. LMI is worked out again for each deposit option below.</span></span></span><b id="outLmi95"></b></div>
+        <div class="ledger-row total"><span>Total purchase costs</span><b id="outTotalCosts"></b></div>
+      </div>
+      <p class="note" id="eligNote" hidden></p>
+    </aside>
   </div>
 
-  <div class="field-grid">
-    <div class="field">
-      <span class="field-label">First home buyer</span>
-      <div class="toggle-group" id="fhbToggle" role="group" aria-label="First home buyer">
-        <button type="button" class="toggle-btn active" data-val="yes">Yes</button>
-        <button type="button" class="toggle-btn" data-val="no">No</button>
-      </div>
-    </div>
-    <div class="field">
-      <span class="field-label">Property type</span>
-      <div class="toggle-group" id="typeToggle" role="group" aria-label="Property type">
-        <button type="button" class="toggle-btn active" data-val="established">Established</button>
-        <button type="button" class="toggle-btn" data-val="new">New or off the plan</button>
-      </div>
-    </div>
+  <div class="results-section">
+    <h2 class="section-heading">Deposit required by LVR</h2>
+    <div class="tier-grid" id="tierWrap"></div>
   </div>
-
-  <div class="field-grid" id="landLocationGrid">
-    <div class="field" id="landField">
-      <span class="field-label">Vacant land or to be built</span>
-      <div class="toggle-group" id="landToggle" role="group" aria-label="Vacant land or to be built">
-        <button type="button" class="toggle-btn active" data-val="no">No</button>
-        <button type="button" class="toggle-btn" data-val="yes">Yes</button>
-      </div>
-      <div class="field-hint">Uses the land and build concession thresholds where they apply.</div>
-    </div>
-    <div class="field" id="locationField">
-      <span class="field-label">Property location</span>
-      <div class="toggle-group" id="locationToggle" role="group" aria-label="Property location">
-        <button type="button" class="toggle-btn active" data-val="capital">Capital or regional centre</button>
-        <button type="button" class="toggle-btn" data-val="other">Elsewhere</button>
-      </div>
-      <div class="field-hint">Sets the First Home Guarantee price cap.</div>
-    </div>
-  </div>
-
-  <div class="field-grid">
-    <div class="field full" id="priceField">
-      <label for="price" id="priceLabel">Goal purchase price</label>
-      <div class="input-wrap">
-        <span class="affix">$</span>
-        <input type="text" id="price" inputmode="numeric" value="650,000" autocomplete="off">
-      </div>
-      <div class="banner banner-neutral" id="priceNotice" hidden>Enter a purchase price to see your results.</div>
-    </div>
-    <div class="field" id="buildField" hidden>
-      <label for="buildCost">Cost to build home</label>
-      <div class="input-wrap">
-        <span class="affix">$</span>
-        <input type="text" id="buildCost" inputmode="numeric" value="400,000" autocomplete="off">
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-heading">Other purchase costs</h2>
-  <div class="field-grid">
-    <div class="field">
-      <label for="lenderFee">Lender setup fee (budget)</label>
-      <div class="input-wrap">
-        <span class="affix">$</span>
-        <input type="text" id="lenderFee" inputmode="numeric" value="500" autocomplete="off">
-      </div>
-    </div>
-    <div class="field">
-      <label for="conveyFee">Conveyancing fee (budget)</label>
-      <div class="input-wrap">
-        <span class="affix">$</span>
-        <input type="text" id="conveyFee" inputmode="numeric" value="2,500" autocomplete="off">
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-heading">Cost of purchase breakdown</h2>
-  <div class="ledger">
-    <h3 class="ledger-title">Upfront government and purchase costs</h3>
-    <div class="ledger-row"><span>Stamp duty (after any concession)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government tax paid on the purchase. It is worked out on the price (the land price if you are building), and any first home buyer concession is already taken off.</span></span></span><b id="outDuty"></b></div>
-    <div class="ledger-row"><span>Transfer fee<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government fee to record the change of ownership on the title when you buy. It rises with the purchase price.</span></span></span><b id="outTransferFee"></b></div>
-    <div class="ledger-row"><span>Mortgage registration fee<span class="info" tabindex="0" aria-label="More information">i<span class="tip">A state government fee to register the lender's mortgage on the property title.</span></span></span><b id="outMortRegFee"></b></div>
-    <div class="ledger-row"><span>Lender setup fee (budget)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">An upfront application or establishment fee some lenders charge to set up the loan. Many lenders charge nothing, so this is a budget you can change above.</span></span></span><b id="outLenderFee"></b></div>
-    <div class="ledger-row"><span>Conveyancing fee (budget)<span class="info" tabindex="0" aria-label="More information">i<span class="tip">What a conveyancer or solicitor charges to handle the legal side of the purchase, including contract review, searches and settlement. It is a budget you can change above.</span></span></span><b id="outConveyFee"></b></div>
-    <div class="ledger-row"><span>Est. Lenders Mortgage Insurance at 95% LVR<span class="info" tabindex="0" aria-label="More information">i<span class="tip">Shown for a 5% deposit. LMI is worked out again for each deposit option below.</span></span></span><b id="outLmi95"></b></div>
-    <div class="ledger-row total"><span>Total purchase costs</span><b id="outTotalCosts"></b></div>
-    <div id="bannerArea"></div>
-  </div>
-
-  <h2 class="section-heading">Deposit required by LVR</h2>
-  <div class="tier-grid" id="tierWrap"></div>
 
   <button type="button" class="btn-print" onclick="trackPrint();window.print()">Print / Save as PDF</button>
 
@@ -401,6 +481,7 @@ body{background:var(--white);font-family:var(--body-font);color:var(--body-text)
     <p>Figures are estimates based on published 2026 state and territory stamp duty schedules, First Home Owner Grant amounts and First Home Guarantee price caps, and are for general illustration only. Concessions, grants and price caps change often and must be confirmed for your purchase. Lenders Mortgage Insurance is an indicative estimate only. This is general information only and does not constitute personal credit advice. A full lender assessment is required before any lending decision.</p>
     <p style="margin-top:6px;">The Theory Group Pty Ltd Trading as Loan Theory | ABN: 32 683 569 995 | Credit Representative 567843 is a Credit Representative of Connective Credit Services Pty Ltd | 389328</p>
   </div>
+
 
 </div>
 
@@ -687,9 +768,6 @@ function info(text){
 function lrow(label, value, cls){
   return '<div class="ledger-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
 }
-function banner(tone, text){
-  return '<div class="banner banner-' + tone + '">' + text + '</div>';
-}
 
 function render(){
   var price = parseNum(document.getElementById('price').value);
@@ -703,14 +781,13 @@ function render(){
 
   var outIds = ['outDuty','outTransferFee','outMortRegFee','outLenderFee','outConveyFee','outLmi95','outTotalCosts'];
   var wrap = document.getElementById('tierWrap');
-  var bannerArea = document.getElementById('bannerArea');
   var notice = document.getElementById('priceNotice');
 
   if(price <= 0){
     notice.hidden = false;
     outIds.forEach(function(id){ document.getElementById(id).textContent = '$0'; });
-    bannerArea.innerHTML = '';
     wrap.innerHTML = '';
+    document.getElementById('eligNote').hidden = true;
     return;
   }
   notice.hidden = true;
@@ -734,39 +811,39 @@ function render(){
 
   // First Home Owner Grant
   var grantAmount = 0;
-  var banners = '';
   if(fhb === 'yes' && st.fhog){
     var newBuild = (propType === 'new' || landBuild === 'yes');
     var grantCap = (landBuild === 'yes' && st.fhog.landCap) ? st.fhog.landCap : st.fhog.cap;
     var grantName = st.fhog.amount > 0 ? st.label + ' First Home Owner Grant' : 'NT HomeGrown Territory Grant';
     var grantValue = st.fhog.amount > 0 ? st.fhog.amount : (st.fhog.homeGrown || 0);
 
-    if(st.fhog.replacedByHBCS){
-      banners += banner('neutral', 'The ACT does not have a separate First Home Owner Grant. First home buyer support comes through the Home Buyer Concession Scheme stamp duty exemption instead.');
-    } else if(grantValue > 0){
-      if(st.fhog.newOnly && !newBuild){
-        banners += banner('neutral', 'The ' + grantName + ' applies to new homes, off the plan purchases and land with a build only.');
-      } else if(grantCap && totalValue > grantCap){
-        banners += banner('neutral', 'The ' + grantName + ' is not available above ' + (isLandBuild ? 'a combined land and build cost of ' : 'a purchase price of ') + fmt(grantCap) + '.');
-      } else {
-        grantAmount = grantValue;
-        banners += banner('positive', 'You may be eligible for the ' + grantName + ' of ' + fmt(grantValue) + '. It is paid separately and is not a stamp duty reduction.');
-      }
+    if(!st.fhog.replacedByHBCS && grantValue > 0){
+      var grantApplies = (!st.fhog.newOnly || newBuild) && !(grantCap && totalValue > grantCap);
+      if(grantApplies){ grantAmount = grantValue; }
     }
   }
 
-  // First Home Guarantee
+  // Eligibility note under the cost breakdown (first home buyers only, relevant items only)
+  var eligNote = document.getElementById('eligNote');
+  var eligItems = [];
   if(fhb === 'yes'){
+    if(dutyResult.concession > 0){
+      eligItems.push('a stamp duty concession (up to ' + fmt(dutyResult.concession) + ' off)');
+    }
+    if(grantAmount > 0){
+      eligItems.push('the ' + (st.fhog.amount > 0 ? st.label + ' First Home Owner Grant' : 'NT HomeGrown Territory Grant') + ' (' + fmt(grantAmount) + ')');
+    }
     if(totalValue <= cap){
-      banners += banner('positive', 'Within the First Home Guarantee price cap for this location (' + fmt(cap) + '). Eligible buyers can purchase with as little as a 5% deposit and no LMI.');
-    } else {
-      banners += banner('neutral', 'Above the First Home Guarantee price cap for this location (' + fmt(cap) + '). The 5% deposit, no LMI scheme would not apply to this purchase price.');
+      eligItems.push('the First Home Guarantee, which allows a 5% deposit with no LMI');
     }
   }
-  if(isLandBuild){
-    banners = banner('neutral', 'Stamp duty, transfer and registration fees are worked out on the land price of ' + fmt(price) + '. The deposit, loan and LMI are worked out on the total of land and build, ' + fmt(totalValue) + '.') + banners;
+  if(eligItems.length){
+    var listText = eligItems.length > 1 ? eligItems.slice(0, -1).join(', ') + ' and ' + eligItems[eligItems.length - 1] : eligItems[0];
+    eligNote.textContent = 'Based on these details, you may be eligible for ' + listText + '. Eligibility also depends on your income, residency and other criteria, so treat this as a guide only.';
+    eligNote.hidden = false;
+  } else {
+    eligNote.hidden = true;
   }
-  bannerArea.innerHTML = banners;
 
   // Deposit options
   var tiers = [
@@ -800,7 +877,6 @@ function render(){
         lrow('Amount to be contributed by you', fmt(contribution)) +
         lrow('Total funds available', fmt(fundsFromLoanAndGrant + contribution), 'total') +
         '<div class="savings-box"><div class="sb-label">Amount to be contributed by you</div><div class="sb-value">' + fmt(contribution) + '</div></div>' +
-        (lmiWaived ? banner('positive', 'No LMI under the First Home Guarantee') : '') +
       '</div>';
   });
   wrap.innerHTML = html;
@@ -836,6 +912,13 @@ function wireToggle(id, cb){
     });
   });
 }
+function wireSelect(id, cb){
+  document.getElementById(id).addEventListener('change', function(){
+    trackEngagement();
+    cb(this.value);
+    render();
+  });
+}
 wireToggle('fhbToggle', function(v){
   fhb = v;
   var showLocation = (v === 'yes');
@@ -843,14 +926,14 @@ wireToggle('fhbToggle', function(v){
   // keep the field grid rule: a lone field spans the full row
   document.getElementById('landField').classList.toggle('full', !showLocation);
 });
-wireToggle('typeToggle', function(v){ propType = v; });
+wireSelect('typeSelect', function(v){ propType = v; });
 wireToggle('landToggle', function(v){
   landBuild = v;
   var lb = (v === 'yes');
   document.getElementById('buildField').hidden = !lb;
   document.getElementById('priceField').classList.toggle('full', !lb);
 });
-wireToggle('locationToggle', function(v){ propLocation = v; });
+wireSelect('locationSelect', function(v){ propLocation = v; });
 
 ['price','buildCost','lenderFee','conveyFee'].forEach(function(id){
   var el = document.getElementById(id);
